@@ -1002,6 +1002,22 @@
       }
     }
 
+    .stock-selectors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      background: var(--bg-app);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+
     @media (max-width: 820px) {
       .topbar {
         padding: 8px 12px;
@@ -1023,6 +1039,21 @@
       }
       .viewer-box {
         height: 380px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stock-selectors-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .quote-table th,
+      .quote-table td {
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+      .quote-table th {
+        white-space: nowrap;
       }
     }
 
@@ -1220,7 +1251,7 @@
           </div>
         </div>
 
-        <div class="form-row" style="grid-template-columns: repeat(4, 1fr); background:var(--bg-app); padding:12px; border-radius:var(--radius-md); border:1px solid var(--border-light);">
+        <div class="stock-selectors-grid">
           <div class="field" style="margin-bottom:0;">
             <label for="select-stock-width">Ancho de hoja (cm)</label>
             <select id="select-stock-width" class="select mono">
@@ -1242,6 +1273,7 @@
             <select id="select-stock-wall" class="select">
               <option value="7-9">7 - 9 cm (Estándar)</option>
               <option value="10-12" selected>10 - 12 cm (Extensible)</option>
+              <option value="universal" style="display:none;">No aplica (universal)</option>
             </select>
           </div>
           <div class="field" style="margin-bottom:0;">
@@ -1543,6 +1575,11 @@
               <input type="range" id="range-open-angle" min="0" max="85" step="1" value="25" style="width:100%; accent-color:var(--lm-green);" />
             </div>
 
+            <div id="stock-preview-override-notice" class="status-box warm" style="display:none; margin-bottom:10px; font-size:12px;">
+              <div>ℹ️ Vista previa visual: este SKU en Stock se suministra en su acabado de serie (para otro color/vidrio elige modo A Medida).</div>
+              <button type="button" id="btn-restore-stock-finish" class="btn btn-sm" style="margin-top:6px;">↺ Restaurar acabado de serie</button>
+            </div>
+
             <div id="step3-door-info-box" class="status-box" style="font-size:12.5px;"></div>
           </div>
 
@@ -1581,6 +1618,7 @@
                 <option value="casoneto_ladrillo">Casoneto Empotrado Ladrillo (199,00 €)</option>
                 <option value="guia_aluminio">Guía Vista Aluminio con embellecedor (89,00 €)</option>
               </select>
+              <div id="hw-sliding-kit-note" style="display:none; font-size:11.5px; color:var(--ink-muted); margin-top:4px;">Disponible solo para puertas correderas</div>
             </div>
 
             <label class="check-item">
@@ -1619,7 +1657,7 @@
                   <div class="check-item-title">Medición a domicilio (puertas de paso o entrada)</div>
                   <div class="check-item-sub">Único por pedido · Descontable automáticamente al contratar instalación</div>
                 </div>
-                <span class="check-item-price">40,00 €</span>
+                <span id="lbl-measure-price" class="check-item-price">40,00 €</span>
               </div>
             </label>
 
@@ -1761,7 +1799,7 @@
           </div>
         </div>
 
-        <div style="overflow-x:auto;">
+        <div class="table-scroll">
           <table class="quote-table">
             <thead>
               <tr>
@@ -1818,6 +1856,7 @@
             <input type="password" id="input-rgpd-unlock-pin" class="input mono" maxlength="4" placeholder="PIN (4 dígitos)" style="width:140px; text-align:center;" />
             <button type="button" id="btn-rgpd-unlock" class="btn btn-primary">Desbloquear</button>
           </div>
+          <div id="pin-error-msg" style="display:none; color:var(--danger); font-size:12.5px; font-weight:600; margin-top:8px;">❌ PIN incorrecto. Inténtalo de nuevo.</div>
         </div>
 
         <!-- Main RGPD Content -->
@@ -1956,7 +1995,7 @@
         <p style="font-size:12.5px; color:var(--ink-secondary); margin-top:0;">
           Tarifas oficiales orientativas Leroy Merlin España / Hogami (PVP IVA incluido). Haz clic en <strong>Aplicar</strong> para añadir directamente el servicio al presupuesto actual:
         </p>
-        <div style="overflow-x:auto;">
+        <div class="table-scroll">
           <table class="quote-table" style="margin-top:6px;">
             <thead>
               <tr>
@@ -1990,6 +2029,10 @@
           finish: 'blanco',
           glass: 'ciega',
           includesHandle: false,
+          allowedWidths: [62.5, 72.5, 82.5, 92.5],
+          allowedHeights: [203],
+          allowedWalls: ['7-9', '10-12'],
+          allowTapetas: true,
           desc: 'Puerta lisa lacada blanca económica, ligera y lista para instalar.'
         },
         {
@@ -2002,6 +2045,10 @@
           finish: 'blanco',
           glass: 'ciega',
           includesHandle: false,
+          allowedWidths: [62.5, 72.5, 82.5, 92.5],
+          allowedHeights: [203, 211],
+          allowedWalls: ['7-9', '10-12'],
+          allowTapetas: true,
           desc: 'Hoja maciza con pantografiado de líneas horizontales y acabado lacado.'
         },
         {
@@ -2014,6 +2061,10 @@
           finish: 'roble',
           glass: 'ciega',
           includesHandle: false,
+          allowedWidths: [62.5, 72.5, 82.5, 92.5],
+          allowedHeights: [203, 211],
+          allowedWalls: ['7-9', '10-12'],
+          allowTapetas: true,
           desc: 'Acabado roble natural texturizado, núcleo macizo de alta durabilidad.'
         },
         {
@@ -2026,6 +2077,10 @@
           finish: 'fresno',
           glass: 'ciega',
           includesHandle: false,
+          allowedWidths: [62.5, 72.5, 82.5, 92.5],
+          allowedHeights: [203],
+          allowedWalls: ['7-9', '10-12'],
+          allowTapetas: true,
           desc: 'Diseño contemporáneo en fresno gris con núcleo isofónico.'
         },
         {
@@ -2038,6 +2093,10 @@
           finish: 'blanco',
           glass: 'acido',
           includesHandle: false,
+          allowedWidths: [72.5, 82.5],
+          allowedHeights: [203, 211],
+          allowedWalls: ['7-9', '10-12'],
+          allowTapetas: true,
           desc: '4 vidrieras translúcidas para máxima luminosidad entre estancias.'
         },
         {
@@ -2050,6 +2109,10 @@
           finish: 'negro',
           glass: 'transparente',
           includesHandle: false,
+          allowedWidths: [72.5, 82.5],
+          allowedHeights: [203, 211],
+          allowedWalls: ['7-9', '10-12'],
+          allowTapetas: true,
           desc: 'Estilo industrial con perfilería negra mate y vidrio templado.'
         },
         {
@@ -2062,6 +2125,10 @@
           finish: 'roble',
           glass: 'ciega',
           includesHandle: true,
+          allowedWidths: [72.5, 82.5, 92.5],
+          allowedHeights: [203, 211],
+          allowedWalls: ['universal'],
+          allowTapetas: false,
           desc: 'Incluye guía vista de acero negro, herrajes de cuelgue y tirador.'
         },
         {
@@ -2074,6 +2141,10 @@
           finish: 'blanco',
           glass: 'ciega',
           includesHandle: false,
+          allowedWidths: [62.5, 72.5, 82.5, 92.5],
+          allowedHeights: [203, 211],
+          allowedWalls: ['universal'],
+          allowTapetas: true,
           desc: 'Hoja preparada para casoneto empotrado (Pladur o ladrillo).'
         },
         {
@@ -2086,6 +2157,10 @@
           finish: 'blanco',
           glass: 'ciega',
           includesHandle: true,
+          allowedWidths: [82.5],
+          allowedHeights: [203],
+          allowedWalls: ['universal'],
+          allowTapetas: false,
           desc: 'Solución compacta para espacios reducidos. Incluye tirador y cierre.'
         },
         {
@@ -2098,6 +2173,10 @@
           finish: 'roble',
           glass: 'ciega',
           includesHandle: true,
+          allowedWidths: [82.5, 92.5],
+          allowedHeights: [203, 211],
+          allowedWalls: ['10-12'],
+          allowTapetas: true,
           desc: 'Cerradura de seguridad multipunto, mirilla y herrajes incluidos.'
         },
         {
@@ -2110,6 +2189,10 @@
           finish: 'antracita',
           glass: 'ciega',
           includesHandle: true,
+          allowedWidths: [82.5, 92.5],
+          allowedHeights: [203, 211],
+          allowedWalls: ['10-12'],
+          allowTapetas: true,
           desc: 'Máxima seguridad Grado 3 anti-apalancamiento con escudo acorazado.'
         }
       ];
@@ -2204,10 +2287,10 @@
         calibrator: {
           mode: 'ref', // 'ref' | 'gap'
           refCm: 8.5,
-          refP1: { x: 165, y: 360 },
-          refP2: { x: 205, y: 360 },
-          gapRect: { x: 280, y: 85, w: 230, h: 465 },
-          pxPerCm: 4.7,
+          refP1: { x: 180, y: 355 },
+          refP2: { x: 198.77, y: 355 },
+          gapRect: { x: 315, y: 85, w: 170, h: 455 },
+          pxPerCm: 455 / 206,
           photoSrc: null,
           photoImg: null
         },
@@ -2251,6 +2334,8 @@
         },
         hardware: {
           handle: 'inspire-sara-niquel',
+          lastManualHandle: 'inspire-sara-niquel',
+          autoClearedHandle: false,
           tapetaKit: 'none',
           wcLock: false,
           slidingKit: 'none',
@@ -2392,33 +2477,33 @@
         ctx.strokeStyle = '#cfcac0';
         ctx.strokeRect(0, 512, 800, 28);
 
-        // Hueco de puerta sin hoja (ladrillo/yeso visto)
+        // Hueco de puerta sin hoja (alineado exactamente a 77 × 206 cm: 170 × 455 px)
         ctx.fillStyle = '#cfc9bc';
-        ctx.fillRect(280, 85, 230, 455);
+        ctx.fillRect(307, 77, 186, 463);
         ctx.fillStyle = '#3b423e';
-        ctx.fillRect(294, 98, 202, 442);
+        ctx.fillRect(315, 85, 170, 455);
         // Sombra interior
-        const innerGrad = ctx.createLinearGradient(294, 98, 496, 98);
+        const innerGrad = ctx.createLinearGradient(315, 85, 485, 85);
         innerGrad.addColorStop(0, 'rgba(0,0,0,0.45)');
         innerGrad.addColorStop(0.5, 'rgba(0,0,0,0.15)');
         innerGrad.addColorStop(1, 'rgba(0,0,0,0.35)');
         ctx.fillStyle = innerGrad;
-        ctx.fillRect(294, 98, 202, 442);
+        ctx.fillRect(315, 85, 170, 455);
 
-        // Enchufe de referencia 8,5 cm a la izquierda
+        // Enchufe de referencia 8,5 cm a la izquierda (18,8 px)
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(165, 340, 40, 40);
+        ctx.fillRect(180, 345, 19, 19);
         ctx.strokeStyle = '#b9b5ac';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(165, 340, 40, 40);
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(180, 345, 19, 19);
         ctx.fillStyle = '#e6e4de';
         ctx.beginPath();
-        ctx.arc(185, 360, 11, 0, Math.PI * 2);
+        ctx.arc(189.5, 354.5, 5.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = '#555';
         ctx.beginPath();
-        ctx.arc(180, 360, 2, 0, Math.PI * 2);
-        ctx.arc(190, 360, 2, 0, Math.PI * 2);
+        ctx.arc(187, 354.5, 1.3, 0, Math.PI * 2);
+        ctx.arc(192, 354.5, 1.3, 0, Math.PI * 2);
         ctx.fill();
 
         // Etiqueta discreta
@@ -2573,6 +2658,173 @@
         return STOCK_DOORS.find((d) => d.id === state.stockModelId) || STOCK_DOORS[0];
       }
 
+      function getSuggestedInstallKey(door) {
+        if (door.doubleLeaf) return 'doble';
+        if (door.id === 'granero-roble') return 'corredera_vista';
+        if (door.id === 'corredera-emp') return 'corredera_emp';
+        if (door.id === 'plegable-pvc') return 'plegable';
+        if (door.id === 'segurplus-blindada') return 'blindada';
+        if (door.id === 'fortress-acorazada') return 'acorazada';
+        return 'abatible';
+      }
+
+      function getDoorTypology(door) {
+        const isSlidingVisible = door.id === 'granero-roble' || state.hardware.slidingKit === 'guia_aluminio';
+        const isSlidingPocket = door.id === 'corredera-emp' || (state.hardware.slidingKit && state.hardware.slidingKit.startsWith('casoneto'));
+        const isFolding = door.id === 'plegable-pvc';
+        return { isSlidingVisible, isSlidingPocket, isFolding, isSliding: isSlidingVisible || isSlidingPocket };
+      }
+
+      function syncStockConstraints() {
+        const model = getSelectedStockDoor();
+        const allowedW = model.allowedWidths || [62.5, 72.5, 82.5, 92.5];
+        const allowedH = model.allowedHeights || [203, 211];
+        const allowedWalls = model.allowedWalls || ['7-9', '10-12'];
+        const allowTapetas = model.allowTapetas !== false;
+
+        // Anchos permitidos
+        const selW = $('select-stock-width');
+        if (selW) {
+          Array.from(selW.options).forEach((opt) => {
+            opt.disabled = !allowedW.includes(parseFloat(opt.value));
+          });
+          if (!allowedW.includes(state.stockWidth)) {
+            state.stockWidth = allowedW.reduce((best, w) => (Math.abs(w - state.stockWidth) < Math.abs(best - state.stockWidth) ? w : best), allowedW[0]);
+          }
+          selW.value = String(state.stockWidth);
+        }
+
+        // Altos permitidos
+        const selH = $('select-stock-height');
+        if (selH) {
+          Array.from(selH.options).forEach((opt) => {
+            opt.disabled = !allowedH.includes(parseFloat(opt.value));
+          });
+          if (!allowedH.includes(state.stockHeight)) {
+            state.stockHeight = allowedH[0];
+          }
+          selH.value = String(state.stockHeight);
+        }
+
+        // Tabiques permitidos
+        const selWall = $('select-stock-wall');
+        if (selWall) {
+          const isUniv = allowedWalls.includes('universal');
+          const univOpt = selWall.querySelector('option[value="universal"]');
+          if (univOpt) univOpt.style.display = isUniv ? '' : 'none';
+          if (isUniv) {
+            state.stockWall = 'universal';
+            selWall.value = 'universal';
+            selWall.disabled = true;
+          } else {
+            selWall.disabled = false;
+            Array.from(selWall.options).forEach((opt) => {
+              opt.disabled = !allowedWalls.includes(opt.value);
+            });
+            if (!allowedWalls.includes(state.stockWall)) {
+              state.stockWall = allowedWalls[0];
+            }
+            selWall.value = state.stockWall;
+          }
+        }
+
+        // Etiquetas de apertura en Stock (Desplazamiento para Corredera)
+        const selSwing = $('select-stock-swing');
+        if (selSwing) {
+          const isSlidingCat = model.category === 'Corredera';
+          const optL = selSwing.querySelector('option[value="Izquierda"]');
+          const optR = selSwing.querySelector('option[value="Derecha"]');
+          if (optL) optL.textContent = isSlidingCat ? 'Desplazamiento Izquierda' : 'Apertura Izquierda';
+          if (optR) optR.textContent = isSlidingCat ? 'Desplazamiento Derecha' : 'Apertura Derecha';
+        }
+
+        // Tapetas en Stock
+        const selStockTap = $('select-stock-tapeta-kit');
+        if (state.mode === 'stock' && !allowTapetas) {
+          state.hardware.tapetaKit = 'none';
+          if (selStockTap) {
+            selStockTap.value = 'none';
+            selStockTap.disabled = true;
+            selStockTap.title = 'Este modelo no requiere kit de tapetas';
+          }
+        } else if (selStockTap) {
+          selStockTap.disabled = false;
+          selStockTap.title = '';
+        }
+      }
+
+      function syncCustomInputsFromState() {
+        const c = state.custom;
+        const isDouble = c.leafType === 'double';
+        $('btn-custom-single').classList.toggle('active', !isDouble);
+        $('btn-custom-double').classList.toggle('active', isDouble);
+        const minW = isDouble ? 120 : 50;
+        const maxW = isDouble ? 200 : 120;
+        $('range-custom-width').min = minW;
+        $('range-custom-width').max = maxW;
+        $('input-custom-width').min = minW;
+        $('input-custom-width').max = maxW;
+        $('lbl-custom-width-range').textContent = `${minW} - ${maxW} cm`;
+
+        $('range-custom-width').value = c.width;
+        $('input-custom-width').value = c.width;
+        $('range-custom-height').value = c.height;
+        $('input-custom-height').value = c.height;
+        $('range-custom-wall').value = c.wall;
+        $('input-custom-wall').value = c.wall;
+
+        $('btn-galce-extensible').classList.toggle('active', c.galce === 'extensible');
+        $('btn-galce-fijo').classList.toggle('active', c.galce === 'fijo');
+        $('select-tapeta-width').value = String(c.tapetaWidth);
+        $('select-tapeta-profile').value = c.tapetaProfile;
+        $('select-custom-finish').value = c.finish;
+        $('custom-ral-picker').style.display = c.finish === 'ral' ? 'block' : 'none';
+        $('input-custom-ral-hex').value = c.ralHex || '#d7d7d7';
+        $('select-custom-glass').value = c.glass;
+        $('chk-extra-acoustic').checked = Boolean(c.extraAcoustic);
+        $('chk-extra-magnetic').checked = Boolean(c.extraMagnetic);
+        $('chk-extra-hinges').checked = Boolean(c.extraHinges);
+      }
+
+      function onDoorTypeChanged() {
+        const door = getCurrentDoorConfig();
+
+        // 1. Sincronizar manilla y condena WC para no cobrar doble
+        if (door.includesHandle) {
+          if (state.hardware.handle !== 'none') {
+            state.hardware.lastManualHandle = state.hardware.handle;
+            state.hardware.autoClearedHandle = true;
+          }
+          state.hardware.handle = 'none';
+          state.hardware.wcLock = false;
+        } else if (state.hardware.handle === 'none' && state.hardware.autoClearedHandle && state.hardware.lastManualHandle) {
+          state.hardware.handle = state.hardware.lastManualHandle;
+          state.hardware.autoClearedHandle = false;
+        }
+        if ($('select-hw-handle')) $('select-hw-handle').value = state.hardware.handle;
+        if ($('chk-hw-wc')) $('chk-hw-wc').checked = state.hardware.wcLock;
+
+        // 2. Sincronizar kit corredera solo para puertas correderas
+        const isSlidingDoor = state.mode === 'stock' && door.category === 'Corredera';
+        if (!isSlidingDoor) {
+          state.hardware.slidingKit = 'none';
+        }
+        if ($('select-hw-sliding-kit')) {
+          $('select-hw-sliding-kit').value = state.hardware.slidingKit;
+          $('select-hw-sliding-kit').disabled = !isSlidingDoor;
+        }
+        if ($('hw-sliding-kit-note')) {
+          $('hw-sliding-kit-note').style.display = isSlidingDoor ? 'none' : 'block';
+        }
+
+        // 3. Si ya tenía instalación contratada, actualizarla al tipo compatible
+        if (state.services.install !== 'none') {
+          const compat = getSuggestedInstallKey(door);
+          state.services.install = compat;
+          if ($('select-srv-install')) $('select-srv-install').value = compat;
+        }
+      }
+
       function getCurrentDoorConfig() {
         const tapetaKitObj = state.hardware.tapetaKit !== 'none'
           ? TAPETAS_Y_JUEGOS.find((t) => t.id === state.hardware.tapetaKit) || null
@@ -2590,8 +2842,9 @@
             sku: model.sku,
             width: state.stockWidth,
             height: state.stockHeight,
-            wall: state.stockWall === '7-9' ? 8 : 11,
-            wallLabel: state.stockWall + ' cm',
+            wall: state.stockWall === '7-9' ? 8 : (state.stockWall === 'universal' ? 10 : 11),
+            wallLabel: state.stockWall === 'universal' ? 'Universal' : state.stockWall + ' cm',
+            allowTapetas: model.allowTapetas !== false,
             tapetaWidth: tapetaKitObj ? tapetaKitObj.widthCm : 7,
             tapetaFinish: tapetaKitObj ? tapetaKitObj.finish : finish,
             tapetaProfile: tapetaKitObj ? tapetaKitObj.detail : 'Recta',
@@ -2788,13 +3041,7 @@
         }
 
         // Estimación orientativa de instalador según tipo de puerta
-        let suggestedInstallKey = 'abatible';
-        if (door.doubleLeaf) suggestedInstallKey = 'doble';
-        else if (door.id === 'corredera-granero') suggestedInstallKey = 'corredera_vista';
-        else if (door.id === 'corredera-empotrada') suggestedInstallKey = 'corredera_emp';
-        else if (door.id === 'plegable-pvc') suggestedInstallKey = 'plegable';
-        else if (door.id === 'segurplus-blindada') suggestedInstallKey = 'blindada';
-        else if (door.id === 'fortress-acorazada') suggestedInstallKey = 'acorazada';
+        const suggestedInstallKey = getSuggestedInstallKey(door);
 
         const activeInstallKey = hasInstall ? state.services.install : suggestedInstallKey;
         const installerInfo = {
@@ -2863,20 +3110,22 @@
           });
         }
 
-        const subtotalPVP = lines.reduce((s, l) => s + l.total, 0);
+        const subtotalPVP = Math.round(lines.reduce((s, l) => s + l.total, 0) * 100) / 100;
         const discountPct = Number(state.offer.pct) || 0;
-        const discountAmt = subtotalPVP * (discountPct / 100);
-        const totalAfterOfferPVP = subtotalPVP - discountAmt;
+        // Descuento de campaña aplicado únicamente sobre materiales (no sobre servicios)
+        const discountAmt = Math.round((grossMaterials * (discountPct / 100)) * 100) / 100;
+        const totalAfterOfferPVP = Math.round((subtotalPVP - discountAmt) * 100) / 100;
 
         // Regla del 40% materiales para IVA 10%
-        const materialsShare = subtotalPVP > 0 ? (grossMaterials / subtotalPVP) : 1;
+        const netMaterialsPVP = Math.max(0, grossMaterials - discountAmt);
+        const materialsShare = totalAfterOfferPVP > 0 ? (netMaterialsPVP / totalAfterOfferPVP) : 1;
         const eligibleIva10 = state.services.iva10 && hasInstall && materialsShare <= 0.40;
         const ivaRate = eligibleIva10 ? 0.10 : 0.21;
 
-        // Los precios PVP de catálogo incluyen 21% IVA de partida; recalculamos base imponible neta
-        const baseImponible = totalAfterOfferPVP / 1.21;
-        const cuotaIva = baseImponible * ivaRate;
-        const finalPVP = baseImponible + cuotaIva;
+        // Los precios PVP de catálogo incluyen 21% IVA de partida; redondeo exacto al céntimo
+        const baseImponible = Math.round((totalAfterOfferPVP / 1.21) * 100) / 100;
+        const cuotaIva = Math.round((baseImponible * ivaRate) * 100) / 100;
+        const finalPVP = Number((baseImponible + cuotaIva).toFixed(2));
 
         return {
           door,
@@ -2898,6 +3147,16 @@
       function updatePriceAndSummary() {
         const b = calculateBudget();
         $('price-pill-amount').textContent = fmtEur(b.finalPVP);
+
+        // Actualizar etiqueta medición bonificada
+        const lblMeasure = $('lbl-measure-price');
+        if (lblMeasure) {
+          if (state.services.measure && state.services.install !== 'none') {
+            lblMeasure.innerHTML = '<del style="color:var(--ink-muted)">40,00 €</del> <strong style="color:var(--lm-green)">0,00 € (Bonificada)</strong>';
+          } else {
+            lblMeasure.textContent = '40,00 €';
+          }
+        }
 
         // Actualizar etiqueta transporte
         const preTotal = b.grossMaterials + b.lines.filter((l) => l.type === 'service' && l.sku !== 'SRV-TRANS-01').reduce((s, l) => s + l.total, 0);
@@ -2971,6 +3230,8 @@
             state.stockModelId = card.getAttribute('data-door-id');
             state.viewer.finishOverride = null;
             state.viewer.glassOverride = null;
+            syncStockConstraints();
+            onDoorTypeChanged();
             renderStockCatalog();
             syncStep3Controls();
             updatePriceAndSummary();
@@ -3239,27 +3500,58 @@
           [-leafW / 2, yTop, tz]
         ], tapColor);
 
-        // Hoja(s) con ángulo de apertura
+        // Hoja(s) según tipología (abatible, corredera vista, corredera empotrada, plegable)
         const openRad = (state.viewer.openAngle * Math.PI) / 180;
+        const openRatio = Math.max(0, Math.min(1, state.viewer.openAngle / 85));
         const leafThick = 4.2;
+        const typo = getDoorTypology(door);
+
+        function drawGlassOnQuad(x0, z0, x1, z1) {
+          if (door.glass === 'ciega') return;
+          const gFill = {
+            transparente: 'rgba(185, 225, 245, 0.45)',
+            acido: 'rgba(235, 242, 245, 0.78)',
+            carglass: 'rgba(205, 222, 232, 0.65)',
+            ahumado: 'rgba(35, 42, 48, 0.68)'
+          }[door.glass] || 'rgba(200,225,240,0.5)';
+          const g0 = 0.22, g1 = 0.78;
+          drawQuad([
+            [x0 + (x1 - x0) * g0, yTop + 22, z0 + (z1 - z0) * g0],
+            [x0 + (x1 - x0) * g1, yTop + 22, z0 + (z1 - z0) * g1],
+            [x0 + (x1 - x0) * g1, yBot - 36, z0 + (z1 - z0) * g1],
+            [x0 + (x1 - x0) * g0, yBot - 36, z0 + (z1 - z0) * g0]
+          ], gFill, 'rgba(0,0,0,0.22)');
+        }
+
+        function drawGrainOnQuad(x0, z0, x1, z1) {
+          if (!FINISH_MAP[door.finish]?.grain) return;
+          ctx.strokeStyle = 'rgba(60, 35, 10, 0.14)';
+          ctx.lineWidth = 1;
+          for (let t = 0.15; t < 0.9; t += 0.15) {
+            const gx = x0 + (x1 - x0) * t;
+            const gz = z0 + (z1 - z0) * t;
+            const topP = project(gx, yTop + 8, gz);
+            const botP = project(gx, yBot - 6, gz);
+            ctx.beginPath();
+            ctx.moveTo(topP.x, topP.y);
+            ctx.lineTo(botP.x, botP.y);
+            ctx.stroke();
+          }
+        }
 
         function drawLeaf(hingeX, dir, width) {
-          // dir: +1 si bisagra a la izquierda (abre hacia +x), -1 si bisagra a la derecha
           const cosO = Math.cos(openRad);
           const sinO = Math.sin(openRad);
           const ex = hingeX + dir * width * cosO;
           const ez = tz + width * sinO;
 
-          // Cara frontal de la hoja
-          const frontPts = [
+          drawQuad([
             [hingeX, yTop + 2, tz],
             [ex, yTop + 2, ez],
             [ex, yBot - 1, ez],
             [hingeX, yBot - 1, tz]
-          ];
-          const pFront = drawQuad(frontPts, fColor, isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.25)');
+          ], fColor, isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.25)');
 
-          // Canto de la hoja
           drawQuad([
             [ex, yTop + 2, ez],
             [ex, yTop + 2, ez - leafThick],
@@ -3267,50 +3559,15 @@
             [ex, yBot - 1, ez]
           ], isDark ? '#111' : '#d2cec4');
 
-          // Veta de madera sutil si aplica
-          if (FINISH_MAP[door.finish]?.grain) {
-            ctx.strokeStyle = 'rgba(60, 35, 10, 0.14)';
-            ctx.lineWidth = 1;
-            for (let t = 0.15; t < 0.9; t += 0.15) {
-              const gx = hingeX + (ex - hingeX) * t;
-              const gz = tz + (ez - tz) * t;
-              const topP = project(gx, yTop + 8, gz);
-              const botP = project(gx, yBot - 6, gz);
-              ctx.beginPath();
-              ctx.moveTo(topP.x, topP.y);
-              ctx.lineTo(botP.x, botP.y);
-              ctx.stroke();
-            }
-          }
+          drawGrainOnQuad(hingeX, tz, ex, ez);
+          drawGlassOnQuad(hingeX, tz, ex, ez);
 
-          // Cristal si no es ciega
-          if (door.glass !== 'ciega') {
-            const gFill = {
-              transparente: 'rgba(185, 225, 245, 0.45)',
-              acido: 'rgba(235, 242, 245, 0.78)',
-              carglass: 'rgba(205, 222, 232, 0.65)',
-              ahumado: 'rgba(35, 42, 48, 0.68)'
-            }[door.glass] || 'rgba(200,225,240,0.5)';
-
-            const g0 = 0.22, g1 = 0.78;
-            drawQuad([
-              [hingeX + (ex - hingeX) * g0, yTop + 22, tz + (ez - tz) * g0],
-              [hingeX + (ex - hingeX) * g1, yTop + 22, tz + (ez - tz) * g1],
-              [hingeX + (ex - hingeX) * g1, yBot - 36, tz + (ez - tz) * g1],
-              [hingeX + (ex - hingeX) * g0, yBot - 36, tz + (ez - tz) * g0]
-            ], gFill, 'rgba(0,0,0,0.22)');
-          }
-
-          // Manilla Leroy Merlin
           const hT = 0.88;
           const hx = hingeX + (ex - hingeX) * hT;
           const hz = tz + (ez - tz) * hT;
-          const hy = 8;
-          const hp = project(hx, hy, hz + 3);
-          const handleObj = getSelectedHandleObj();
-          drawHandleShape(ctx, hp.x, hp.y, dir, cosO, handleObj, 1);
+          const hp = project(hx, 8, hz + 3);
+          drawHandleShape(ctx, hp.x, hp.y, dir, cosO, getSelectedHandleObj(), 1);
 
-          // Bisagras (3 uds)
           if (!(state.mode === 'custom' && state.custom.extraHinges)) {
             [yTop + 24, 0, yBot - 24].forEach((by) => {
               const bp = project(hingeX, by, tz + 1);
@@ -3320,7 +3577,120 @@
           }
         }
 
-        if (door.doubleLeaf) {
+        if (typo.isSlidingVisible) {
+          // Riel superior metálico + ruedas + desplazamiento lateral
+          const railY = yTop - 16;
+          const railZ = tz + 4;
+          const slideDir = state.swing === 'Izquierda' ? -1 : 1;
+          const slideDist = openRatio * leafW * 0.65 * slideDir;
+          const railLeft = -leafW * 0.95;
+          const railRight = leafW * 0.95;
+          drawQuad([
+            [railLeft, railY - 4, railZ],
+            [railRight, railY - 4, railZ],
+            [railRight, railY + 4, railZ],
+            [railLeft, railY + 4, railZ]
+          ], '#222528', '#111');
+
+          const sx0 = -leafW / 2 + slideDist;
+          const sx1 = leafW / 2 + slideDist;
+          const sz = tz + 5;
+          drawQuad([
+            [sx0, yTop + 2, sz],
+            [sx1, yTop + 2, sz],
+            [sx1, yBot - 1, sz],
+            [sx0, yBot - 1, sz]
+          ], fColor, isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.28)');
+          drawGrainOnQuad(sx0, sz, sx1, sz);
+          drawGlassOnQuad(sx0, sz, sx1, sz);
+
+          // Herrajes de cuelgue y ruedas sobre el riel
+          [sx0 + leafW * 0.18, sx0 + leafW * 0.82].forEach((rx) => {
+            drawQuad([
+              [rx - 3.5, railY - 2, sz + 1],
+              [rx + 3.5, railY - 2, sz + 1],
+              [rx + 3.5, yTop + 18, sz + 1],
+              [rx - 3.5, yTop + 18, sz + 1]
+            ], '#1b1d1f', '#000');
+            const wp = project(rx, railY, sz + 2);
+            ctx.beginPath();
+            ctx.arc(wp.x, wp.y, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#3d4348';
+            ctx.fill();
+            ctx.strokeStyle = '#111';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          });
+
+          // Tirador vertical corredera
+          const pullX = slideDir === -1 ? sx1 - 12 : sx0 + 12;
+          const pTop = project(pullX, -14, sz + 2);
+          const pBot = project(pullX, 26, sz + 2);
+          ctx.strokeStyle = '#222';
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(pTop.x, pTop.y);
+          ctx.lineTo(pBot.x, pBot.y);
+          ctx.stroke();
+        } else if (typo.isSlidingPocket) {
+          // Corredera empotrada: se retrae dentro del tabique + uñero lateral
+          const visibleRatio = Math.max(0.18, 1 - openRatio * 0.78);
+          const visW = leafW * visibleRatio;
+          const sx0 = state.swing === 'Izquierda' ? -leafW / 2 : (leafW / 2 - visW);
+          const sx1 = sx0 + visW;
+          const sz = tz - 1;
+          drawQuad([
+            [sx0, yTop + 2, sz],
+            [sx1, yTop + 2, sz],
+            [sx1, yBot - 1, sz],
+            [sx0, yBot - 1, sz]
+          ], fColor, isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.25)');
+          drawGrainOnQuad(sx0, sz, sx1, sz);
+          drawGlassOnQuad(sx0, sz, sx1, sz);
+
+          // Uñero empotrado
+          const ux = state.swing === 'Izquierda' ? sx1 - 10 : sx0 + 10;
+          const up = project(ux, 8, sz + 1.5);
+          ctx.fillStyle = '#8b9196';
+          ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(up.x - 4, up.y - 12, 8, 24, 4);
+          else ctx.rect(up.x - 4, up.y - 12, 8, 24);
+          ctx.fill();
+          ctx.stroke();
+        } else if (typo.isFolding) {
+          // Plegable: 4 lamas verticales articuladas en acordeón
+          const slats = 4;
+          const slatW = leafW / slats;
+          const foldAngle = openRatio * 1.12;
+          const anchorLeft = state.swing === 'Izquierda';
+          const dir = anchorLeft ? 1 : -1;
+          let curX = anchorLeft ? -leafW / 2 : leafW / 2;
+          let curZ = tz;
+          for (let i = 0; i < slats; i++) {
+            const sign = i % 2 === 0 ? 1 : -1;
+            const nextX = curX + dir * slatW * Math.cos(foldAngle);
+            const nextZ = tz + (sign === 1 ? slatW * Math.sin(foldAngle) : 0);
+            drawQuad([
+              [curX, yTop + 2, curZ],
+              [nextX, yTop + 2, nextZ],
+              [nextX, yBot - 1, nextZ],
+              [curX, yBot - 1, curZ]
+            ], fColor, 'rgba(0,0,0,0.28)');
+            curX = nextX;
+            curZ = nextZ;
+          }
+          // Tirador vertical en última lama
+          const fp = project(curX - dir * 6, 8, curZ + 2);
+          ctx.strokeStyle = '#555';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(fp.x, fp.y - 12);
+          ctx.lineTo(fp.x, fp.y + 12);
+          ctx.stroke();
+        } else if (door.doubleLeaf) {
           drawLeaf(-leafW / 2, 1, leafW / 2 - 1);
           drawLeaf(leafW / 2, -1, leafW / 2 - 1);
         } else if (state.swing === 'Izquierda') {
@@ -3380,27 +3750,128 @@
           ctx.strokeRect(leftX + leafW * 0.22, topY + 36, leafW * 0.56, leafH - 96);
         }
 
-        // Manilla en 2D
-        const h2x = state.swing === 'Izquierda' ? leftX + leafW - 14 : leftX + 14;
-        const h2y = topY + leafH * 0.52;
-        const hDir2 = state.swing === 'Izquierda' ? 1 : -1;
-        drawHandleShape(ctx, h2x, h2y, hDir2, 1, getSelectedHandleObj(), 0.9);
+        const typo2d = getDoorTypology(door);
 
-        // Líneas de apertura técnica (triángulo hacia bisagras)
-        ctx.setLineDash([5, 5]);
-        ctx.strokeStyle = '#c96f2d';
-        ctx.beginPath();
-        if (state.swing === 'Izquierda') {
-          ctx.moveTo(leftX, topY);
-          ctx.lineTo(leftX + leafW, topY + leafH / 2);
-          ctx.lineTo(leftX, bottomY);
+        if (typo2d.isSlidingVisible) {
+          // Riel superior metálico + ruedas
+          const railY = topY - 22;
+          ctx.fillStyle = '#222528';
+          ctx.fillRect(leftX - leafW * 0.35, railY, leafW * 1.7, 9);
+          [leftX + leafW * 0.2, leftX + leafW * 0.8].forEach((rx) => {
+            ctx.fillStyle = '#1b1d1f';
+            ctx.fillRect(rx - 5, railY - 2, 10, 26);
+            ctx.beginPath();
+            ctx.arc(rx, railY + 4, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#4a5056';
+            ctx.fill();
+          });
+          // Tirador vertical
+          const tx = state.swing === 'Izquierda' ? leftX + leafW - 16 : leftX + 16;
+          ctx.fillStyle = '#222';
+          ctx.fillRect(tx - 3, topY + leafH * 0.45, 6, 46);
+          // Flecha horizontal de desplazamiento
+          const arrowY = topY + leafH * 0.5;
+          const goLeft = state.swing === 'Izquierda';
+          ctx.strokeStyle = '#c96f2d';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(leftX + leafW * 0.25, arrowY);
+          ctx.lineTo(leftX + leafW * 0.75, arrowY);
+          if (goLeft) {
+            ctx.moveTo(leftX + leafW * 0.33, arrowY - 10);
+            ctx.lineTo(leftX + leafW * 0.25, arrowY);
+            ctx.lineTo(leftX + leafW * 0.33, arrowY + 10);
+          } else {
+            ctx.moveTo(leftX + leafW * 0.67, arrowY - 10);
+            ctx.lineTo(leftX + leafW * 0.75, arrowY);
+            ctx.lineTo(leftX + leafW * 0.67, arrowY + 10);
+          }
+          ctx.stroke();
+        } else if (typo2d.isSlidingPocket) {
+          // Casoneto empotrado discontinuo en lateral
+          const goLeft = state.swing === 'Izquierda';
+          ctx.save();
+          ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = '#8b9196';
+          ctx.lineWidth = 1.5;
+          const pocketX = goLeft ? leftX - leafW : leftX + leafW;
+          ctx.strokeRect(pocketX, topY, leafW, leafH);
+          ctx.restore();
+          // Uñero lateral
+          const ux = goLeft ? leftX + leafW - 14 : leftX + 14;
+          ctx.fillStyle = '#8b9196';
+          ctx.strokeStyle = '#17201b';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(ux - 5, topY + leafH * 0.48, 10, 32, 5);
+          else ctx.rect(ux - 5, topY + leafH * 0.48, 10, 32);
+          ctx.fill();
+          ctx.stroke();
+          // Flecha horizontal de desplazamiento
+          const arrowY = topY + leafH * 0.5;
+          ctx.strokeStyle = '#c96f2d';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(leftX + leafW * 0.25, arrowY);
+          ctx.lineTo(leftX + leafW * 0.75, arrowY);
+          if (goLeft) {
+            ctx.moveTo(leftX + leafW * 0.33, arrowY - 10);
+            ctx.lineTo(leftX + leafW * 0.25, arrowY);
+            ctx.lineTo(leftX + leafW * 0.33, arrowY + 10);
+          } else {
+            ctx.moveTo(leftX + leafW * 0.67, arrowY - 10);
+            ctx.lineTo(leftX + leafW * 0.75, arrowY);
+            ctx.lineTo(leftX + leafW * 0.67, arrowY + 10);
+          }
+          ctx.stroke();
+        } else if (typo2d.isFolding) {
+          // Lamas verticales articuladas
+          ctx.strokeStyle = 'rgba(23,32,27,0.38)';
+          ctx.lineWidth = 1.5;
+          for (let i = 1; i < 4; i++) {
+            const fx = leftX + (leafW * i) / 4;
+            ctx.beginPath();
+            ctx.moveTo(fx, topY);
+            ctx.lineTo(fx, bottomY);
+            ctx.stroke();
+          }
+          // Símbolo acordeón en línea discontinua
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#c96f2d';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          const zy = topY + leafH * 0.5;
+          for (let i = 0; i <= 4; i++) {
+            const px = leftX + (leafW * i) / 4;
+            const py = i % 2 === 0 ? zy - 14 : zy + 14;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
         } else {
-          ctx.moveTo(leftX + leafW, topY);
-          ctx.lineTo(leftX, topY + leafH / 2);
-          ctx.lineTo(leftX + leafW, bottomY);
+          // Manilla en 2D
+          const h2x = state.swing === 'Izquierda' ? leftX + leafW - 14 : leftX + 14;
+          const h2y = topY + leafH * 0.52;
+          const hDir2 = state.swing === 'Izquierda' ? 1 : -1;
+          drawHandleShape(ctx, h2x, h2y, hDir2, 1, getSelectedHandleObj(), 0.9);
+
+          // Líneas de apertura técnica (triángulo hacia bisagras)
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = '#c96f2d';
+          ctx.beginPath();
+          if (state.swing === 'Izquierda') {
+            ctx.moveTo(leftX, topY);
+            ctx.lineTo(leftX + leafW, topY + leafH / 2);
+            ctx.lineTo(leftX, bottomY);
+          } else {
+            ctx.moveTo(leftX + leafW, topY);
+            ctx.lineTo(leftX, topY + leafH / 2);
+            ctx.lineTo(leftX + leafW, bottomY);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
         }
-        ctx.stroke();
-        ctx.setLineDash([]);
 
         // Cotas técnicas
         ctx.fillStyle = '#1f6b3b';
@@ -3448,23 +3919,76 @@
         ctx.strokeStyle = 'rgba(0,0,0,0.4)';
         ctx.lineWidth = 2;
 
-        // Tapetas + Hoja sobre hueco calibrado
-        ctx.fillRect(rx - tapPx, ry - tapPx, rw + tapPx * 2, rh + tapPx);
-        ctx.strokeRect(rx - tapPx, ry - tapPx, rw + tapPx * 2, rh + tapPx);
+        const typoP = getDoorTypology(door);
+
+        if (!typoP.isSlidingVisible && !typoP.isFolding) {
+          // Tapetas sobre hueco calibrado
+          ctx.fillRect(rx - tapPx, ry - tapPx, rw + tapPx * 2, rh + tapPx);
+          ctx.strokeRect(rx - tapPx, ry - tapPx, rw + tapPx * 2, rh + tapPx);
+        }
+
+        const slideShift = typoP.isSlidingVisible ? (state.swing === 'Izquierda' ? -rw * 0.12 : rw * 0.12) : 0;
+        const lx = rx + slideShift;
+
+        if (typoP.isSlidingVisible) {
+          // Riel superior metálico + ruedas
+          const railY = ry - 14;
+          ctx.fillStyle = '#222528';
+          ctx.fillRect(rx - rw * 0.3, railY, rw * 1.6, 8);
+        }
+
+        // Hoja
         ctx.fillStyle = getFinishHex(door);
-        ctx.fillRect(rx, ry, rw, rh);
-        ctx.strokeRect(rx, ry, rw, rh);
+        ctx.fillRect(lx, ry, rw, rh);
+        ctx.strokeRect(lx, ry, rw, rh);
 
         if (door.glass !== 'ciega') {
           ctx.fillStyle = 'rgba(185,225,245,0.55)';
-          ctx.fillRect(rx + rw * 0.22, ry + rh * 0.1, rw * 0.56, rh * 0.68);
+          ctx.fillRect(lx + rw * 0.22, ry + rh * 0.1, rw * 0.56, rh * 0.68);
         }
 
-        // Manilla
-        const hx = state.swing === 'Izquierda' ? rx + rw - 16 : rx + 16;
-        const hy = ry + rh * 0.52;
-        const hDirP = state.swing === 'Izquierda' ? 1 : -1;
-        drawHandleShape(ctx, hx, hy, hDirP, 1, getSelectedHandleObj(), 0.85);
+        if (typoP.isSlidingVisible) {
+          const railY = ry - 14;
+          [lx + rw * 0.2, lx + rw * 0.8].forEach((wx) => {
+            ctx.fillStyle = '#1b1d1f';
+            ctx.fillRect(wx - 4, railY - 2, 8, 22);
+            ctx.beginPath();
+            ctx.arc(wx, railY + 4, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#4a5056';
+            ctx.fill();
+          });
+          const tx = state.swing === 'Izquierda' ? lx + rw - 14 : lx + 14;
+          ctx.fillStyle = '#222';
+          ctx.fillRect(tx - 3, ry + rh * 0.44, 6, 40);
+        } else if (typoP.isSlidingPocket) {
+          const ux = state.swing === 'Izquierda' ? lx + rw - 14 : lx + 14;
+          ctx.fillStyle = '#8b9196';
+          ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(ux - 5, ry + rh * 0.47, 10, 28, 5);
+          else ctx.rect(ux - 5, ry + rh * 0.47, 10, 28);
+          ctx.fill();
+          ctx.stroke();
+        } else if (typoP.isFolding) {
+          ctx.strokeStyle = 'rgba(0,0,0,0.32)';
+          ctx.lineWidth = 1.5;
+          for (let i = 1; i < 4; i++) {
+            const fx = lx + (rw * i) / 4;
+            ctx.beginPath();
+            ctx.moveTo(fx, ry);
+            ctx.lineTo(fx, ry + rh);
+            ctx.stroke();
+          }
+          const tx = state.swing === 'Izquierda' ? lx + rw - 10 : lx + 10;
+          ctx.fillStyle = '#555';
+          ctx.fillRect(tx - 2.5, ry + rh * 0.46, 5, 28);
+        } else {
+          // Manilla abatible
+          const hx = state.swing === 'Izquierda' ? lx + rw - 16 : lx + 16;
+          const hy = ry + rh * 0.52;
+          const hDirP = state.swing === 'Izquierda' ? 1 : -1;
+          drawHandleShape(ctx, hx, hy, hDirP, 1, getSelectedHandleObj(), 0.85);
+        }
         ctx.restore();
       }
 
@@ -4040,9 +4564,29 @@
         const addText = (text, x, ty, size = 9.5, bold = false, rgb = '0.09 0.12 0.11') => {
           ops.push(`BT ${bold ? '/F2' : '/F1'} ${size} Tf ${rgb} rg 1 0 0 1 ${x.toFixed(1)} ${ty.toFixed(1)} Tm (${pdfStr(text)}) Tj ET`);
         };
+        const measureHelveticaWidth = (text, size, bold) => {
+          const s = String(text || '');
+          let em = 0;
+          for (let i = 0; i < s.length; i++) {
+            const ch = s[i];
+            if ('ilI.,:;\'!| ¡íìîï'.includes(ch)) em += 0.278;
+            else if ('fjrt()[]-/'.includes(ch)) em += 0.333;
+            else if (' '.includes(ch)) em += 0.278;
+            else if ('sckvxyzJL'.includes(ch)) em += 0.500;
+            else if ('0123456789€+=~·abdeghnopquñáéóúü'.includes(ch)) em += 0.556;
+            else if ('FTZ'.includes(ch)) em += 0.611;
+            else if ('ABEKPSVXY'.includes(ch)) em += 0.667;
+            else if ('CDGHNOQRUÁÉÓÚÜÑw'.includes(ch)) em += 0.722;
+            else if ('mM'.includes(ch)) em += 0.833;
+            else if ('%'.includes(ch)) em += 0.889;
+            else if ('W'.includes(ch)) em += 0.944;
+            else em += 0.556;
+          }
+          return em * size * (bold ? 1.04 : 1.0);
+        };
         const addRightText = (text, rightX, ty, size = 9.5, bold = false, rgb = '0.09 0.12 0.11') => {
-          const approxW = String(text).length * size * (bold ? 0.56 : 0.52);
-          addText(text, rightX - approxW, ty, size, bold, rgb);
+          const exactW = measureHelveticaWidth(text, size, bold);
+          addText(text, rightX - exactW, ty, size, bold, rgb);
         };
 
         const startNewPage = (isFirst) => {
@@ -4365,6 +4909,53 @@
         $('range-open-angle').value = state.viewer.openAngle;
         $('lbl-open-angle').textContent = `${state.viewer.openAngle}°`;
         $('hw-included-notice').style.display = door.includesHandle ? 'block' : 'none';
+
+        // Etiquetas de apertura en Paso 3 (Desplazamiento para Corredera)
+        const selSwing3 = $('select-step3-swing');
+        if (selSwing3) {
+          const isSlidingCat = state.mode === 'stock' && door.category === 'Corredera';
+          const optL = selSwing3.querySelector('option[value="Izquierda"]');
+          const optR = selSwing3.querySelector('option[value="Derecha"]');
+          if (optL) optL.textContent = isSlidingCat ? 'Desplazamiento Izquierda' : 'Izquierda (Bisagras izq.)';
+          if (optR) optR.textContent = isSlidingCat ? 'Desplazamiento Derecha' : 'Derecha (Bisagras der.)';
+        }
+
+        // Aviso de vista previa visual cuando se cambia acabado/vidrio en Stock
+        const previewNotice = $('stock-preview-override-notice');
+        if (previewNotice) {
+          if (state.mode === 'stock') {
+            const stockModel = getSelectedStockDoor();
+            const hasOverride = (state.viewer.finishOverride && state.viewer.finishOverride !== stockModel.finish)
+              || (state.viewer.glassOverride && state.viewer.glassOverride !== stockModel.glass);
+            previewNotice.style.display = hasOverride ? 'block' : 'none';
+          } else {
+            previewNotice.style.display = 'none';
+          }
+        }
+
+        // Kit corredera solo habilitado en puertas correderas
+        const isSlidingDoor = state.mode === 'stock' && door.category === 'Corredera';
+        if ($('select-hw-sliding-kit')) {
+          if (!isSlidingDoor) {
+            state.hardware.slidingKit = 'none';
+            $('select-hw-sliding-kit').value = 'none';
+          }
+          $('select-hw-sliding-kit').disabled = !isSlidingDoor;
+        }
+        if ($('hw-sliding-kit-note')) {
+          $('hw-sliding-kit-note').style.display = isSlidingDoor ? 'none' : 'block';
+        }
+
+        // Kit tapetas deshabilitado si modelo Stock no admite tapetas
+        if ($('select-hw-tapeta-kit')) {
+          const disableTap = state.mode === 'stock' && door.allowTapetas === false;
+          if (disableTap) {
+            state.hardware.tapetaKit = 'none';
+            $('select-hw-tapeta-kit').value = 'none';
+          }
+          $('select-hw-tapeta-kit').disabled = disableTap;
+        }
+
         $('step3-door-info-box').innerHTML = `
           <strong>${escapeHtml(door.name)}</strong><br/>
           Medidas: <span class="mono">${fmtNum(door.width)} × ${fmtNum(door.height)} cm</span> · Tabique: <span class="mono">${door.wallLabel}</span><br/>
@@ -4383,6 +4974,10 @@
         $('btn-mode-custom').classList.toggle('active', state.mode === 'custom');
         $('panel-stock').style.display = state.mode === 'stock' ? 'block' : 'none';
         $('panel-custom').style.display = state.mode === 'custom' ? 'block' : 'none';
+
+        syncStockConstraints();
+        syncCustomInputsFromState();
+        onDoorTypeChanged();
 
         $('select-stock-width').value = String(state.stockWidth);
         $('select-stock-height').value = String(state.stockHeight);
@@ -4449,11 +5044,24 @@
           reader.readAsDataURL(file);
         });
         $('btn-reset-calibrator').addEventListener('click', () => {
-          state.calibrator.refP1 = { x: 165, y: 360 };
-          state.calibrator.refP2 = { x: 205, y: 360 };
-          state.calibrator.gapRect = { x: 280, y: 85, w: 230, h: 465 };
+          state.calibrator.refCm = 8.5;
+          state.calibrator.refP1 = { x: 180, y: 355 };
+          state.calibrator.refP2 = { x: 198.77, y: 355 };
+          state.calibrator.gapRect = { x: 315, y: 85, w: 170, h: 455 };
+          state.calibrator.pxPerCm = 455 / 206;
+          state.gapWidth = 77;
+          state.gapHeight = 206;
+          state.wallThickness = 10;
+          $('input-ref-cm').value = 8.5;
+          document.querySelectorAll('#ref-presets-bar .pill-toggle').forEach((b) => b.classList.remove('active'));
+          $('btn-preset-socket').classList.add('active');
+          $('input-gap-width').value = 77;
+          $('input-gap-height').value = 206;
+          $('input-wall-thickness').value = 10;
+          updateCalibratorScale();
           renderCalibratorSVG();
-          showToast('Calibrador reiniciado');
+          renderGapRecommendation();
+          showToast('Calibrador y medidas reiniciados (77 × 206 cm)');
         });
         $('btn-mode-ref').addEventListener('click', () => {
           state.calibrator.mode = 'ref';
@@ -4513,10 +5121,16 @@
             showToast(`Aplicado Stock: ${fmtNum(rec.recW)} × ${rec.recH} cm`);
           } else {
             state.mode = 'custom';
-            state.custom.width = Math.max(50, Math.min(200, Math.round((state.gapWidth - 3.5) * 2) / 2));
-            state.custom.height = Math.max(180, Math.min(250, Math.round((state.gapHeight - 2.5) * 2) / 2));
-            state.custom.wall = Math.max(7, Math.min(30, state.wallThickness));
-            showToast('Aplicado modo A Medida con tus cotas');
+            if (state.gapWidth - 3.5 > 120) {
+              state.custom.leafType = 'double';
+              state.custom.width = Math.min(200, Math.max(120, Math.round((state.gapWidth - 4) * 2) / 2));
+            } else {
+              state.custom.leafType = 'simple';
+              state.custom.width = Math.min(120, Math.max(50, Math.round((state.gapWidth - 3.5) * 2) / 2));
+            }
+            state.custom.height = Math.min(250, Math.max(180, Math.round(state.gapHeight - 2.5)));
+            state.custom.wall = Math.min(30, Math.max(7, Math.round(state.wallThickness)));
+            showToast(`Aplicado A Medida: ${fmtNum(state.custom.width)} × ${state.custom.height} cm (tabique ${state.custom.wall} cm)`);
           }
           syncAllUIFromState();
           goToStep(2);
@@ -4549,24 +5163,13 @@
         // A Medida controls
         function setCustomLeaf(type) {
           state.custom.leafType = type;
-          $('btn-custom-single').classList.toggle('active', type === 'simple');
-          $('btn-custom-double').classList.toggle('active', type === 'double');
           const min = type === 'double' ? 120 : 50;
           const max = type === 'double' ? 200 : 120;
-          $('range-custom-width').min = min;
-          $('range-custom-width').max = max;
-          $('input-custom-width').min = min;
-          $('input-custom-width').max = max;
-          $('lbl-custom-width-range').textContent = `${min} - ${max} cm`;
           if (state.custom.width < min || state.custom.width > max) {
             state.custom.width = type === 'double' ? 145 : 80;
           }
-          $('range-custom-width').value = state.custom.width;
-          $('input-custom-width').value = state.custom.width;
-          if (type === 'double' && (state.services.install === 'none' || state.services.install === 'abatible')) {
-            state.services.install = 'doble';
-            $('select-srv-install').value = 'doble';
-          }
+          syncCustomInputsFromState();
+          onDoorTypeChanged();
           updatePriceAndSummary();
         }
         $('btn-custom-single').addEventListener('click', () => setCustomLeaf('simple'));
@@ -4706,6 +5309,7 @@
 
         $('select-step3-finish').addEventListener('change', (e) => {
           state.viewer.finishOverride = e.target.value;
+          syncStep3Controls();
           updatePriceAndSummary();
           renderViewer();
         });
@@ -4716,8 +5320,17 @@
         });
         $('select-step3-glass').addEventListener('change', (e) => {
           state.viewer.glassOverride = e.target.value;
+          syncStep3Controls();
           updatePriceAndSummary();
           renderViewer();
+        });
+        $('btn-restore-stock-finish').addEventListener('click', () => {
+          state.viewer.finishOverride = null;
+          state.viewer.glassOverride = null;
+          syncStep3Controls();
+          updatePriceAndSummary();
+          renderViewer();
+          showToast('Acabado de serie restaurado');
         });
 
         // Herrajes, Tapetas y Servicios
@@ -4733,7 +5346,13 @@
         if ($('select-custom-tapeta-kit')) $('select-custom-tapeta-kit').addEventListener('change', (e) => setTapetaKit(e.target.value));
         $('select-hw-tapeta-kit').addEventListener('change', (e) => setTapetaKit(e.target.value));
 
-        $('select-hw-handle').addEventListener('change', (e) => { state.hardware.handle = e.target.value; updatePriceAndSummary(); renderViewer(); });
+        $('select-hw-handle').addEventListener('change', (e) => {
+          state.hardware.handle = e.target.value;
+          state.hardware.autoClearedHandle = false;
+          if (e.target.value !== 'none') state.hardware.lastManualHandle = e.target.value;
+          updatePriceAndSummary();
+          renderViewer();
+        });
         $('chk-hw-wc').addEventListener('change', (e) => { state.hardware.wcLock = e.target.checked; updatePriceAndSummary(); });
         $('select-hw-sliding-kit').addEventListener('change', (e) => { state.hardware.slidingKit = e.target.value; updatePriceAndSummary(); renderViewer(); });
         $('chk-hw-premarco').addEventListener('change', (e) => { state.hardware.premarco = e.target.checked; updatePriceAndSummary(); });
@@ -4940,14 +5559,22 @@
           renderClientsModal();
           showToast('PIN eliminado');
         });
+        $('input-rgpd-unlock-pin').addEventListener('input', () => {
+          if ($('pin-error-msg')) $('pin-error-msg').style.display = 'none';
+        });
+        $('input-rgpd-unlock-pin').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') $('btn-rgpd-unlock').click();
+        });
         $('btn-rgpd-unlock').addEventListener('click', () => {
           const entered = $('input-rgpd-unlock-pin').value.trim();
           const saved = localStorage.getItem(STORAGE_KEYS.pin);
           if (entered === saved) {
             state.rgpdUnlocked = true;
             $('input-rgpd-unlock-pin').value = '';
+            if ($('pin-error-msg')) $('pin-error-msg').style.display = 'none';
             renderClientsModal();
           } else {
+            if ($('pin-error-msg')) $('pin-error-msg').style.display = 'block';
             showToast('PIN incorrecto');
           }
         });
