@@ -409,6 +409,217 @@
       box-shadow: 0 0 0 3px rgba(31, 107, 59, 0.12);
     }
 
+    .select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231f6b3b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 15px 15px;
+      font-weight: 500;
+      box-shadow: 0 1px 2px rgba(23, 32, 27, 0.04);
+      cursor: pointer;
+    }
+
+    .select:hover:not(:disabled) {
+      border-color: var(--lm-green-border);
+      background-color: #fcfdfb;
+    }
+
+    .select:disabled {
+      background-color: #f3f2ee;
+      color: var(--ink-muted);
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    /* Menú desplegable estético con nombres de modelos en negrita */
+    .rich-select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .rich-select-native {
+      position: absolute !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .rich-select-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafaf8 100%);
+      color: var(--ink-primary);
+      text-align: left;
+      box-shadow: 0 1px 3px rgba(23, 32, 27, 0.05);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .rich-select-trigger:hover:not(:disabled) {
+      border-color: var(--lm-green);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(31, 107, 59, 0.10);
+    }
+
+    .rich-select-trigger[aria-expanded="true"] {
+      border-color: var(--lm-green);
+      box-shadow: 0 0 0 3px rgba(31, 107, 59, 0.14);
+      background: #ffffff;
+    }
+
+    .rich-select-trigger:disabled {
+      background: #f3f2ee;
+      color: var(--ink-muted);
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+
+    .rich-select-trigger-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .rich-select-trigger-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rich-select-trigger-sub {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rich-select-trigger-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .rich-select-price {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lm-green);
+      background: var(--lm-green-soft);
+      border: 1px solid var(--lm-green-border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .rich-select-caret {
+      color: var(--lm-green);
+      font-size: 11px;
+      transition: transform 0.16s ease;
+    }
+
+    .rich-select-trigger[aria-expanded="true"] .rich-select-caret {
+      transform: rotate(180deg);
+    }
+
+    .rich-select-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 5px);
+      z-index: 65;
+      background: #ffffff;
+      border: 1px solid var(--lm-green-border);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(23, 32, 27, 0.16);
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 5px;
+    }
+
+    .rich-select-menu.open {
+      display: block;
+    }
+
+    .rich-select-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+
+    .rich-select-option:hover:not(:disabled) {
+      background: var(--lm-green-soft);
+    }
+
+    .rich-select-option.selected {
+      background: #e3f2e8;
+      box-shadow: inset 3px 0 0 var(--lm-green);
+    }
+
+    .rich-select-option:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      background: #f7f6f2;
+    }
+
+    .rich-select-opt-name {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .rich-select-opt-meta {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+    }
+
+    .rich-select-opt-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lm-green);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rich-select-opt-badge.unavail {
+      color: #9c4f18;
+      background: rgba(201, 111, 45, 0.14);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+    }
+
     .mono {
       font-family: var(--font-mono);
     }
@@ -1285,9 +1496,22 @@
           </div>
         </div>
 
-        <div style="background:var(--bg-app); padding:10px 12px; border-radius:var(--radius-md); border:1px solid var(--border-light); margin-top:10px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-          <label for="select-stock-tapeta-kit" style="font-size:12.5px; font-weight:600; color:var(--ink-secondary); white-space:nowrap;">🪵 Kit Tapetas / Molduras LM:</label>
-          <select id="select-stock-tapeta-kit" class="select" style="flex:1; min-width:240px;"></select>
+        <div style="background:var(--bg-app); padding:10px 12px; border-radius:var(--radius-md); border:1px solid var(--border-light); margin-top:10px;">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <label for="select-stock-tapeta-kit" style="font-size:12.5px; font-weight:600; color:var(--ink-secondary); white-space:nowrap;">🪵 Kit Tapetas / Molduras LM:</label>
+            <select id="select-stock-tapeta-kit" class="select" style="flex:1; min-width:240px;"></select>
+          </div>
+          <div id="stock-tapeta-why" style="margin-top:8px; font-size:12px; color:var(--ink-secondary); line-height:1.45;"></div>
+          <details style="margin-top:6px; font-size:12px; color:var(--ink-secondary);">
+            <summary style="cursor:pointer; font-weight:600; color:var(--lm-green); user-select:none;">💡 ¿Por qué elegir unas tapetas y no otras? (Guía rápida)</summary>
+            <ul style="margin:6px 0 0 18px; padding:0; line-height:1.55;">
+              <li><strong>70 mm (7 cm) lisas / estándar:</strong> La medida habitual cuando el hueco está recto y la pared en buen estado.</li>
+              <li><strong>80–90 mm (8–9 cm) anchas:</strong> Recomendadas en reformas donde el hueco antiguo quedó más grande o con irregularidades en el yeso/pintura alrededor.</li>
+              <li><strong>Extensibles en L (ala 30 mm):</strong> Encajan dentro de la ranura del cerco y absorben paredes ligeramente desplomadas o variaciones de grosor sin dejar rendijas.</li>
+              <li><strong>Pack 4 jambas Casoneto:</strong> Específicas para puertas correderas empotradas en tabique.</li>
+              <li><strong>Moldura de recrecido (40 mm):</strong> Se añade cuando el tabique es más grueso que el cerco estándar (&gt; 10–12 cm) para prolongar el galce antes de rematar.</li>
+            </ul>
+          </details>
         </div>
 
         <div id="stock-catalog-grid" class="catalog-grid">
@@ -1357,6 +1581,7 @@
             <div class="field">
               <label for="select-custom-tapeta-kit">Kit Tapetas / Molduras Leroy Merlin (opcional)</label>
               <select id="select-custom-tapeta-kit" class="select"></select>
+              <div id="custom-tapeta-why" style="margin-top:6px; font-size:12px; color:var(--ink-secondary); line-height:1.45;"></div>
             </div>
           </div>
 
@@ -1597,6 +1822,17 @@
             <div class="field">
               <label for="select-hw-tapeta-kit">Kit de Tapetas y Molduras (Leroy Merlin)</label>
               <select id="select-hw-tapeta-kit" class="select"></select>
+              <div id="hw-tapeta-why" style="margin-top:6px; font-size:12px; color:var(--ink-secondary); line-height:1.45;"></div>
+              <details style="margin-top:6px; font-size:11.5px; color:var(--ink-secondary);">
+                <summary style="cursor:pointer; font-weight:600; color:var(--lm-green); user-select:none;">💡 ¿Por qué elegir unas tapetas y no otras?</summary>
+                <ul style="margin:5px 0 0 16px; padding:0; line-height:1.5;">
+                  <li><strong>70 mm lisas:</strong> Obra nueva o huecos rectos y limpios.</li>
+                  <li><strong>80–90 mm anchas:</strong> Reformas donde hay que tapar holguras o bordes de pintura/yeso.</li>
+                  <li><strong>Extensible en L:</strong> Absorbe paredes ligeramente desplomadas sin dejar rendijas.</li>
+                  <li><strong>Casoneto (4 jambas):</strong> Solo para correderas empotradas en tabique.</li>
+                  <li><strong>Recrecido (40 mm):</strong> Prolonga el cerco cuando el tabique es más grueso (&gt; 10–12 cm).</li>
+                </ul>
+              </details>
             </div>
 
             <label class="check-item">
@@ -1667,12 +1903,15 @@
                 <option value="none">Sin instalación (0,00 €)</option>
                 <option value="abatible">Puerta interior abatible 1 hoja en block (~125,00 € / ud. aprox.)</option>
                 <option value="doble">Puerta de paso doble 2 hojas (~185,00 € / ud. aprox.)</option>
-                <option value="corredera_vista">Puerta corredera vista con guía (~145,00 € / ud. aprox.)</option>
-                <option value="corredera_emp">Puerta corredera empotrada en casoneto (~165,00 € / ud. aprox.)</option>
+                <option value="corredera_vista" disabled>Puerta corredera vista con guía — No disponible de momento</option>
+                <option value="corredera_emp" disabled>Puerta corredera empotrada en casoneto — No disponible de momento</option>
                 <option value="plegable">Puerta plegable (~85,00 € / ud. aprox.)</option>
                 <option value="blindada">Puerta de entrada blindada sobre premarco (~245,00 € / ud. aprox.)</option>
-                <option value="acorazada">Puerta acorazada / entrada fijada a obra albañilería (~365,00 € / ud. aprox.)</option>
+                <option value="acorazada" disabled>Puerta acorazada — No disponible de momento</option>
               </select>
+              <div id="install-unavailable-notice" class="status-box warm" style="display:none; margin-top:8px; font-size:12px;">
+                ⚠️ <strong>Instalación no disponible de momento</strong> para este modelo (las puertas <strong>acorazadas</strong>, <strong>correderas</strong> y el modelo <strong>Basic Mallorca</strong> se suministran sin instalación).
+              </div>
             </div>
 
             <div id="installer-scope-box" class="status-box" style="margin:8px 0 12px; font-size:12px;">
@@ -2236,14 +2475,14 @@
       ];
 
       const TAPETAS_Y_JUEGOS = [
-        { id: 'tap-lisa-70', name: 'Kit 5 tapetas lisas MDF Lacado Blanco 70×10×2200 mm', detail: 'Plana 7 cm', widthCm: 7, finish: 'blanco', price: 24.95, sku: '82931101' },
-        { id: 'tap-mallorca-70', name: 'Kit 5 tapetas MDF Mallorca Blanco 70×10 mm', detail: 'Estándar 7 cm', widthCm: 7, finish: 'blanco', price: 21.95, sku: '82931105' },
-        { id: 'tap-lucerna-80', name: 'Kit 5 tapetas extensible en L MDF Blanco Lucerna 80×10/12 mm', detail: 'Ala 30 mm · 8 cm', widthCm: 8, finish: 'blanco', price: 32.95, sku: '82931140' },
-        { id: 'tap-lisa-90', name: 'Kit 5 tapetas lisas MDF Lacado Blanco 90×10×2200 mm', detail: 'Ancha 9 cm', widthCm: 9, finish: 'blanco', price: 34.95, sku: '82931190' },
-        { id: 'tap-berna-roble-70', name: 'Kit 5 tapetas en L extensible Berna Roble Miel 70×10×2200 mm', detail: 'Roble Miel 7 cm', widthCm: 7, finish: 'roble', price: 36.95, sku: '84105510' },
-        { id: 'tap-jamba-roble-90', name: 'Pack 5 jambas MDF Roble Barnizado 90×12×2250 mm', detail: 'Roble Barnizado 9 cm', widthCm: 9, finish: 'roble', price: 42.95, sku: '84105590' },
-        { id: 'tap-casoneto-70', name: 'Pack 4 jambas MDF Lacada Blanca 70×10×2200 mm (Casoneto)', detail: 'Casoneto 7 cm', widthCm: 7, finish: 'blanco', price: 29.95, sku: '98602853' },
-        { id: 'tap-recrecido-40', name: 'Kit 3 molduras de recrecido MDF Blanco 40×10×2200 mm', detail: 'Para tabique grueso', widthCm: 7, finish: 'blanco', price: 19.95, sku: '82931240' }
+        { id: 'tap-lisa-70', name: 'Kit 5 tapetas lisas MDF Lacado Blanco 70×10×2200 mm', detail: 'Plana 7 cm', widthCm: 7, finish: 'blanco', price: 24.95, sku: '82931101', why: 'Estándar de 7 cm: ideal para huecos bien rematados y tabiques normales (7–9 cm) con puertas lisas blancas.' },
+        { id: 'tap-mallorca-70', name: 'Kit 5 tapetas MDF Mallorca Blanco 70×10 mm', detail: 'Estándar 7 cm', widthCm: 7, finish: 'blanco', price: 21.95, sku: '82931105', why: 'Opción económica de 7 cm a juego con la serie Basic Mallorca; recomendada en huecos rectos sin holguras.' },
+        { id: 'tap-lucerna-80', name: 'Kit 5 tapetas extensible en L MDF Blanco Lucerna 80×10/12 mm', detail: 'Ala 30 mm · 8 cm', widthCm: 8, finish: 'blanco', price: 32.95, sku: '82931140', why: 'Extensible en L (ala 30 mm) de 8 cm: encaja en la ranura del cerco y absorbe paredes ligeramente desplomadas o tabiques variables sin dejar rendijas.' },
+        { id: 'tap-lisa-90', name: 'Kit 5 tapetas lisas MDF Lacado Blanco 90×10×2200 mm', detail: 'Ancha 9 cm', widthCm: 9, finish: 'blanco', price: 34.95, sku: '82931190', why: 'Ancha de 9 cm: pensada para reformas o cambios de puerta donde el hueco antiguo quedó más grande o con yeso irregular alrededor.' },
+        { id: 'tap-berna-roble-70', name: 'Kit 5 tapetas en L extensible Berna Roble Miel 70×10×2200 mm', detail: 'Roble Miel 7 cm', widthCm: 7, finish: 'roble', price: 36.95, sku: '84105510', why: 'Extensible en L de 7 cm en Roble Miel: absorbe pequeños desplomes manteniendo continuidad estética con puertas de roble.' },
+        { id: 'tap-jamba-roble-90', name: 'Pack 5 jambas MDF Roble Barnizado 90×12×2250 mm', detail: 'Roble Barnizado 9 cm', widthCm: 9, finish: 'roble', price: 42.95, sku: '84105590', why: 'Jamba ancha de 9 cm en Roble Barnizado: máxima cobertura perimetral en reformas con puertas de madera o roble.' },
+        { id: 'tap-casoneto-70', name: 'Pack 4 jambas MDF Lacada Blanca 70×10×2200 mm (Casoneto)', detail: 'Casoneto 7 cm', widthCm: 7, finish: 'blanco', price: 29.95, sku: '98602853', why: 'Específica para puertas correderas empotradas en tabique (casoneto): incluye 4 jambas adaptadas al paso de la hoja.' },
+        { id: 'tap-recrecido-40', name: 'Kit 3 molduras de recrecido MDF Blanco 40×10×2200 mm', detail: 'Para tabique grueso', widthCm: 7, finish: 'blanco', price: 19.95, sku: '82931240', why: 'Moldura de recrecido de 4 cm: necesaria cuando el tabique es más grueso que el cerco estándar (> 10–12 cm) para prolongar el galce antes de poner la tapeta.' }
       ];
 
       const MANILLAS_LM = [
@@ -2658,13 +2897,19 @@
         return STOCK_DOORS.find((d) => d.id === state.stockModelId) || STOCK_DOORS[0];
       }
 
+      function isInstallAvailableForDoor(door) {
+        if (!door) return true;
+        if (door.id === 'fortress-acorazada') return false;
+        if (door.id === 'granero-roble' || door.id === 'corredera-emp' || door.category === 'Corredera') return false;
+        if (door.id === 'basic-mallorca') return false;
+        return true;
+      }
+
       function getSuggestedInstallKey(door) {
+        if (!isInstallAvailableForDoor(door)) return 'none';
         if (door.doubleLeaf) return 'doble';
-        if (door.id === 'granero-roble') return 'corredera_vista';
-        if (door.id === 'corredera-emp') return 'corredera_emp';
         if (door.id === 'plegable-pvc') return 'plegable';
         if (door.id === 'segurplus-blindada') return 'blindada';
-        if (door.id === 'fortress-acorazada') return 'acorazada';
         return 'abatible';
       }
 
@@ -2817,12 +3062,24 @@
           $('hw-sliding-kit-note').style.display = isSlidingDoor ? 'none' : 'block';
         }
 
-        // 3. Si ya tenía instalación contratada, actualizarla al tipo compatible
-        if (state.services.install !== 'none') {
-          const compat = getSuggestedInstallKey(door);
-          state.services.install = compat;
-          if ($('select-srv-install')) $('select-srv-install').value = compat;
+        // 3. Instalación disponible / compatible según modelo (acorazadas, correderas y Basic Mallorca no se instalan de momento)
+        const installAvail = isInstallAvailableForDoor(door);
+        if (!installAvail) {
+          state.services.install = 'none';
+        } else if (state.services.install !== 'none') {
+          state.services.install = getSuggestedInstallKey(door);
         }
+        if ($('select-srv-install')) {
+          $('select-srv-install').value = state.services.install;
+          $('select-srv-install').disabled = !installAvail;
+        }
+        if ($('install-unavailable-notice')) {
+          $('install-unavailable-notice').style.display = installAvail ? 'none' : 'block';
+        }
+        if ($('installer-scope-box')) {
+          $('installer-scope-box').style.display = installAvail ? 'block' : 'none';
+        }
+        syncRichSelects();
       }
 
       function getCurrentDoorConfig() {
@@ -2997,7 +3254,8 @@
         }
 
         // 3. Servicios LM
-        const hasInstall = state.services.install !== 'none';
+        const installAvailable = isInstallAvailableForDoor(door);
+        const hasInstall = installAvailable && state.services.install !== 'none';
         if (state.services.measure) {
           lines.push({
             type: 'service',
@@ -3022,11 +3280,11 @@
         const installLabels = {
           abatible: 'Instalación puerta de interior abatible 1 hoja en block (aprox.)',
           doble: 'Instalación puerta de paso doble 2 hojas (aprox.)',
-          corredera_vista: 'Instalación puerta corredera vista con guía (aprox.)',
-          corredera_emp: 'Instalación puerta corredera empotrada en casoneto (aprox.)',
+          corredera_vista: 'Instalación puerta corredera vista con guía (No disponible de momento)',
+          corredera_emp: 'Instalación puerta corredera empotrada en casoneto (No disponible de momento)',
           plegable: 'Instalación puerta plegable (aprox.)',
           blindada: 'Instalación puerta de entrada blindada sobre premarco (aprox.)',
-          acorazada: 'Instalación puerta acorazada / entrada fijada a obra (aprox.)'
+          acorazada: 'Instalación puerta acorazada (No disponible de momento)'
         };
         if (hasInstall) {
           const p = installPrices[state.services.install] || 0;
@@ -3045,15 +3303,17 @@
 
         const activeInstallKey = hasInstall ? state.services.install : suggestedInstallKey;
         const installerInfo = {
+          available: installAvailable,
+          unavailableReason: 'Las puertas acorazadas, correderas y el modelo Basic Mallorca no disponen de servicio de instalación de momento (solo suministro).',
           includedInTotal: hasInstall,
-          label: installLabels[activeInstallKey] || installLabels.abatible,
-          unitApprox: installPrices[activeInstallKey] || 125,
-          totalApprox: (installPrices[activeInstallKey] || 125) * qty,
+          label: installAvailable ? (installLabels[activeInstallKey] || installLabels.abatible) : 'Instalación no disponible de momento',
+          unitApprox: installAvailable ? (installPrices[activeInstallKey] || 125) : 0,
+          totalApprox: installAvailable ? ((installPrices[activeInstallKey] || 125) * qty) : 0,
           qty,
           tasks: [
             'Revisión del hueco, nivelación y comprobación de plomadas del premarco.',
             'Desmontaje de la puerta y tapetas antiguas (retirada a punto limpio aparte).',
-            'Colocación, aplomado y fijación del cerco/galce o guía corredera.',
+            'Colocación, aplomado y fijación del cerco/galce.',
             'Montaje y regulación de hoja, bisagras, picaporte/cerradura, manilla y condena WC.',
             'Corte a inglete (45°), colocación de tapetas/jambas y sellado perimetral.',
             'Comprobación final de apertura/cierre, holguras y limpieza básica de la zona.'
@@ -4425,24 +4685,40 @@
         const inst = b.installerInfo;
         const instBox = $('quote-installer-box');
         if (instBox && inst) {
-          const statusBadge = inst.includedInTotal
-            ? `<span class="door-tag">Incluida en el total</span>`
-            : `<span class="door-tag" style="background:rgba(201,111,45,0.16); color:#9c4f18;">Estimación aparte (no sumada aún)</span>`;
-          instBox.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-              <strong>🛠️ Precio de instalador aproximado: ~${fmtEur(inst.totalApprox)} (${fmtEur(inst.unitApprox)} / ud. × ${inst.qty})</strong>
-              ${statusBadge}
-            </div>
-            <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:6px;">
-              Concepto orientativo: <strong>${escapeHtml(inst.label)}</strong>. Trabajos que realiza el instalador:
-            </div>
-            <ul style="margin:0 0 0 18px; padding:0; font-size:12px; line-height:1.55;">
-              ${inst.tasks.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
-            </ul>
-            <div style="margin-top:6px; font-size:11.5px; color:var(--ink-secondary);">
-              * Importe aproximado sujeto a confirmación definitiva tras medición técnica en domicilio (retirada a punto limpio, cepillados especiales o desplazamientos &gt; 25 km se presupuestan aparte si aplican).
-            </div>
-          `;
+          if (!inst.available) {
+            instBox.className = 'status-box warm';
+            instBox.innerHTML = `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong>⚠️ Instalación no disponible de momento para este modelo</strong>
+                <span class="door-tag" style="background:rgba(201,111,45,0.18); color:#9c4f18;">Solo suministro</span>
+              </div>
+              <div style="font-size:12px; color:var(--ink-secondary);">
+                ${escapeHtml(inst.unavailableReason)}
+              </div>
+            `;
+          } else {
+            instBox.className = 'status-box';
+            instBox.style.background = 'var(--bg-app)';
+            instBox.style.borderColor = 'var(--border-light)';
+            const statusBadge = inst.includedInTotal
+              ? `<span class="door-tag">Incluida en el total</span>`
+              : `<span class="door-tag" style="background:rgba(201,111,45,0.16); color:#9c4f18;">Estimación aparte (no sumada aún)</span>`;
+            instBox.innerHTML = `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                <strong>🛠️ Precio de instalador aproximado: ~${fmtEur(inst.totalApprox)} (${fmtEur(inst.unitApprox)} / ud. × ${inst.qty})</strong>
+                ${statusBadge}
+              </div>
+              <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:6px;">
+                Concepto orientativo: <strong>${escapeHtml(inst.label)}</strong>. Trabajos que realiza el instalador:
+              </div>
+              <ul style="margin:0 0 0 18px; padding:0; font-size:12px; line-height:1.55;">
+                ${inst.tasks.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
+              </ul>
+              <div style="margin-top:6px; font-size:11.5px; color:var(--ink-secondary);">
+                * Importe aproximado sujeto a confirmación definitiva tras medición técnica en domicilio (retirada a punto limpio, cepillados especiales o desplazamientos &gt; 25 km se presupuestan aparte si aplican).
+              </div>
+            `;
+          }
         }
 
         const conditionsHtml = `<div style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(23,32,27,0.12);"><strong>Condiciones y validez (15 días):</strong> Las condiciones, disponibilidad y precios pueden sufrir cambios tras la medición técnica o variaciones de tarifa. Este presupuesto se respeta durante <strong>15 días naturales</strong> desde su fecha de emisión (${new Date().toLocaleDateString('es-ES')}).</div>`;
@@ -4463,6 +4739,15 @@
       // ==================== EXPORTACIONES: COPIAR, CSV, PDF NATIVO ====================
       function buildPlainSummary(b) {
         const inst = b.installerInfo;
+        const instSection = inst.available
+          ? [
+              `INSTALACIÓN APROXIMADA (${inst.includedInTotal ? 'incluida en total' : 'estimación aparte'}): ~${fmtEur(inst.totalApprox)} (${inst.label})`,
+              'Trabajos incluidos:',
+              ...inst.tasks.map((t) => `  * ${t}`)
+            ]
+          : [
+              `INSTALACIÓN: No disponible de momento para este modelo (${inst.unavailableReason})`
+            ];
         const lines = [
           `PRESUPUESTO DE PUERTAS (${state.activeQuoteCode})`,
           `Leroy Merlin Compact Palencia | Fecha: ${new Date().toLocaleDateString('es-ES')} | Validez: 15 días`,
@@ -4474,9 +4759,7 @@
           `IVA (${Math.round(b.ivaRate * 100)}%): ${fmtEur(b.cuotaIva)}`,
           `TOTAL FINAL PVP: ${fmtEur(b.finalPVP)}`,
           '',
-          `INSTALACIÓN APROXIMADA (${inst.includedInTotal ? 'incluida en total' : 'estimación aparte'}): ~${fmtEur(inst.totalApprox)} (${inst.label})`,
-          'Trabajos incluidos:',
-          ...inst.tasks.map((t) => `  * ${t}`),
+          ...instSection,
           '',
           'CONDICIONES: Las condiciones y precios pueden cambiar tras medición técnica. Se respeta el presupuesto durante 15 días naturales.'
         ];
@@ -4687,23 +4970,37 @@
         addRightText(fmtEur(b.finalPVP), 543, y - totBoxH + 8, 11, true, '1 1 1');
         y -= (totBoxH + 18);
 
-        // Bloque: Precio de instalador aproximado y trabajos incluidos
+        // Bloque: Precio de instalador aproximado y trabajos incluidos (o aviso si no disponible)
         const inst = b.installerInfo;
-        const instTaskLines = inst.tasks.flatMap((t) => wrapText('• ' + t, 86));
-        const instBoxH = 48 + instTaskLines.length * 12.5 + 18;
-        ensureSpace(instBoxH + 12);
+        if (!inst.available) {
+          const unavailLines = wrapText(inst.unavailableReason, 86);
+          const unavailH = 34 + unavailLines.length * 12.5;
+          ensureSpace(unavailH + 12);
+          addRect(42, y - unavailH, 511, unavailH, '0.992 0.953 0.922', '0.94 0.81 0.66');
+          addText('INSTALACIÓN: NO DISPONIBLE DE MOMENTO PARA ESTE MODELO (SOLO SUMINISTRO)', 54, y - 16, 8.8, true, '0.61 0.31 0.09');
+          let uy = y - 31;
+          unavailLines.forEach((ul) => {
+            addText(ul, 54, uy, 8.2, false, '0.28 0.22 0.16');
+            uy -= 12.5;
+          });
+          y -= (unavailH + 16);
+        } else {
+          const instTaskLines = inst.tasks.flatMap((t) => wrapText('• ' + t, 86));
+          const instBoxH = 48 + instTaskLines.length * 12.5 + 18;
+          ensureSpace(instBoxH + 12);
 
-        addRect(42, y - instBoxH, 511, instBoxH, '0.965 0.978 0.969', '0.77 0.89 0.81');
-        const instStatus = inst.includedInTotal ? 'Incluida en el total' : 'Estimación aparte (no sumada aún)';
-        addText(`INSTALADOR (PRECIO APROXIMADO): ~${fmtEur(inst.totalApprox)} (${fmtEur(inst.unitApprox)}/ud.) · ${instStatus}`, 54, y - 16, 9, true, '0.122 0.420 0.231');
-        addText(`Concepto: ${inst.label}. Trabajos incluidos en la instalación:`, 54, y - 31, 8.4, false, '0.25 0.30 0.27');
-        let iy = y - 46;
-        instTaskLines.forEach((tl) => {
-          addText(tl, 58, iy, 8.2, false, '0.12 0.15 0.14');
-          iy -= 12.5;
-        });
-        addText('* Precio orientativo sujeto a confirmación definitiva tras visita de medición técnica.', 54, y - instBoxH + 7, 7.8, false, '0.40 0.45 0.42');
-        y -= (instBoxH + 16);
+          addRect(42, y - instBoxH, 511, instBoxH, '0.965 0.978 0.969', '0.77 0.89 0.81');
+          const instStatus = inst.includedInTotal ? 'Incluida en el total' : 'Estimación aparte (no sumada aún)';
+          addText(`INSTALADOR (PRECIO APROXIMADO): ~${fmtEur(inst.totalApprox)} (${fmtEur(inst.unitApprox)}/ud.) · ${instStatus}`, 54, y - 16, 9, true, '0.122 0.420 0.231');
+          addText(`Concepto: ${inst.label}. Trabajos incluidos en la instalación:`, 54, y - 31, 8.4, false, '0.25 0.30 0.27');
+          let iy = y - 46;
+          instTaskLines.forEach((tl) => {
+            addText(tl, 58, iy, 8.2, false, '0.12 0.15 0.14');
+            iy -= 12.5;
+          });
+          addText('* Precio orientativo sujeto a confirmación definitiva tras visita de medición técnica.', 54, y - instBoxH + 7, 7.8, false, '0.40 0.45 0.42');
+          y -= (instBoxH + 16);
+        }
 
         // Condiciones generales y validez de 15 días
         const condLines = [
@@ -5003,6 +5300,7 @@
         $('chk-tax-iva10').checked = state.services.iva10;
 
         renderStockCatalog();
+        syncRichSelects();
         syncStep3Controls();
         updatePriceAndSummary();
       }
@@ -5339,6 +5637,7 @@
           if ($('select-hw-tapeta-kit')) $('select-hw-tapeta-kit').value = state.hardware.tapetaKit;
           if ($('select-stock-tapeta-kit')) $('select-stock-tapeta-kit').value = state.hardware.tapetaKit;
           if ($('select-custom-tapeta-kit')) $('select-custom-tapeta-kit').value = state.hardware.tapetaKit;
+          syncRichSelects();
           updatePriceAndSummary();
           renderViewer();
         }
@@ -5401,27 +5700,36 @@
 
         // Tarifario Oficial LM
         function renderTarifasModal() {
+          const curDoor = getCurrentDoorConfig();
+          const curDoorCanInstall = isInstallAvailableForDoor(curDoor);
           const rows = [
             { label: 'Medición a domicilio (puertas de paso o entrada) — Descontable al contratar instalación', price: '40,00 € (único)', action: 'measure' },
-            { label: 'Instalación puerta de interior abatible (1 hoja en block)', price: '125,00 € / ud.', action: 'install:abatible' },
+            { label: 'Instalación puerta de interior abatible (1 hoja en block) — Excepto modelo Basic Mallorca', price: '125,00 € / ud.', action: 'install:abatible' },
             { label: 'Instalación puerta de paso doble (2 hojas)', price: '185,00 € / ud.', action: 'install:doble' },
-            { label: 'Instalación puerta corredera vista con guía', price: '145,00 € / ud.', action: 'install:corredera_vista' },
-            { label: 'Instalación puerta corredera empotrada en casoneto existente', price: '165,00 € / ud.', action: 'install:corredera_emp' },
+            { label: 'Instalación puerta corredera vista con guía', price: 'No disponible de momento', action: 'install:corredera_vista', unavailable: true },
+            { label: 'Instalación puerta corredera empotrada en casoneto', price: 'No disponible de momento', action: 'install:corredera_emp', unavailable: true },
             { label: 'Instalación puerta plegable', price: '85,00 € / ud.', action: 'install:plegable' },
             { label: 'Instalación puerta de entrada blindada (sobre premarco)', price: '245,00 € / ud.', action: 'install:blindada' },
-            { label: 'Instalación puerta acorazada / entrada fijada a obra (albañilería)', price: '365,00 € / ud.', action: 'install:acorazada' },
+            { label: 'Instalación puerta acorazada', price: 'No disponible de momento', action: 'install:acorazada', unavailable: true },
             { label: 'Ajuste / recorte de puerta o cepillado de premarco', price: '35,00 € / ud.', action: 'trim' },
             { label: 'Retirada de puerta antigua y gestión en punto limpio', price: '29,00 € / ud.', action: 'removal' },
             { label: 'Desplazamiento fuera de radio urbano (Palencia > 25 km)', price: '2,00 € / km extra', action: 'km' },
             { label: 'Transporte y subida a domicilio (Gratis > 600 € con promo)', price: '34,90 €', action: 'transport' }
           ];
-          $('tarifas-table-body').innerHTML = rows.map((r) => `
-            <tr>
-              <td>${escapeHtml(r.label)}</td>
-              <td class="num"><strong>${escapeHtml(r.price)}</strong></td>
-              <td class="num"><button type="button" class="btn btn-sm btn-soft" data-apply-tariff="${r.action}">Aplicar</button></td>
-            </tr>
-          `).join('');
+          $('tarifas-table-body').innerHTML = rows.map((r) => {
+            const isBlocked = Boolean(r.unavailable) || (r.action.startsWith('install:') && !curDoorCanInstall);
+            return `
+              <tr style="${r.unavailable ? 'opacity:0.65;' : ''}">
+                <td>${escapeHtml(r.label)}</td>
+                <td class="num"><strong style="${r.unavailable ? 'color:#9c4f18;' : ''}">${escapeHtml(r.price)}</strong></td>
+                <td class="num">${
+                  isBlocked
+                    ? `<button type="button" class="btn btn-sm" disabled style="opacity:0.6; cursor:not-allowed;">No disp.</button>`
+                    : `<button type="button" class="btn btn-sm btn-soft" data-apply-tariff="${r.action}">Aplicar</button>`
+                }</td>
+              </tr>
+            `;
+          }).join('');
 
           $('tarifas-table-body').querySelectorAll('[data-apply-tariff]').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -5429,6 +5737,10 @@
               if (act === 'measure') {
                 state.services.measure = true;
               } else if (act.startsWith('install:')) {
+                if (!isInstallAvailableForDoor(getCurrentDoorConfig())) {
+                  showToast('Instalación no disponible de momento para este modelo');
+                  return;
+                }
                 state.services.install = act.split(':')[1];
               } else if (act === 'trim') {
                 state.services.trim = true;
@@ -5717,6 +6029,169 @@
         }
       }
 
+      // ==================== EXPLICACIÓN TAPETAS Y DESPLEGABLES ESTÉTICOS ====================
+      function updateTapetaWhyBoxes() {
+        const tapId = state.hardware.tapetaKit || 'none';
+        const tapObj = TAPETAS_Y_JUEGOS.find((t) => t.id === tapId);
+        const door = getCurrentDoorConfig();
+        let html = '';
+        if (state.mode === 'stock' && getSelectedStockDoor().allowTapetas === false) {
+          html = 'ℹ️ <strong>Sin tapetas adicionales:</strong> este tipo de puerta (plegable o corredera vista) no utiliza kit de tapetas estándar en block.';
+        } else if (tapObj) {
+          html = `💡 <strong>Por qué elegir este kit:</strong> ${escapeHtml(tapObj.why)}`;
+        } else {
+          html = 'ℹ️ <strong>Sin kit de tapetas adicional:</strong> elige <strong>70 mm</strong> para huecos rectos, <strong>80–90 mm</strong> para reformas con holgura, <strong>extensible en L</strong> si la pared tiene desplome o <strong>recrecido</strong> si el tabique supera 10–12 cm.';
+        }
+        ['stock-tapeta-why', 'custom-tapeta-why', 'hw-tapeta-why'].forEach((id) => {
+          const el = $(id);
+          if (el) el.innerHTML = html;
+        });
+      }
+
+      const RICH_SELECT_IDS = [
+        'select-stock-tapeta-kit',
+        'select-custom-tapeta-kit',
+        'select-hw-tapeta-kit',
+        'select-hw-handle',
+        'select-srv-install'
+      ];
+
+      function parseRichOptionMeta(selectId, opt) {
+        const val = opt.value;
+        if (selectId.includes('tapeta-kit')) {
+          if (val === 'none') {
+            return { name: 'Sin kit de tapetas adicional', meta: 'Usa tapetas de serie o reutiliza existentes', badge: '0,00 €', unavail: false };
+          }
+          const t = TAPETAS_Y_JUEGOS.find((x) => x.id === val);
+          if (t) {
+            return { name: t.name, meta: `${t.detail} · Ref. SKU ${t.sku}`, badge: fmtEur(t.price), unavail: false };
+          }
+        }
+        if (selectId === 'select-hw-handle') {
+          if (val === 'none') {
+            return { name: 'Sin manilla adicional / Incluida de serie', meta: 'Sin suplemento en presupuesto', badge: '0,00 €', unavail: false };
+          }
+          const m = MANILLAS_LM.find((x) => x.id === val);
+          if (m) {
+            return { name: m.name, meta: `${m.detail} · Ref. SKU ${m.sku}`, badge: fmtEur(m.price), unavail: false };
+          }
+        }
+        if (selectId === 'select-srv-install') {
+          const raw = opt.textContent || '';
+          const unavail = opt.disabled || /No disponible/i.test(raw);
+          const cleanName = raw.split('(')[0].split('—')[0].trim();
+          const priceMatch = raw.match(/\(([^)]+)\)/);
+          return {
+            name: cleanName,
+            meta: unavail ? 'Servicio no disponible de momento para este tipo de puerta' : (val === 'none' ? 'Solo suministro de material' : 'Precio orientativo oficial LM / Hogami'),
+            badge: unavail ? 'No disponible' : (priceMatch ? priceMatch[1].replace(' aprox.', '') : '0,00 €'),
+            unavail
+          };
+        }
+        return { name: opt.textContent || val, meta: '', badge: '', unavail: opt.disabled };
+      }
+
+      function closeAllRichSelects(exceptId) {
+        document.querySelectorAll('.rich-select-wrap').forEach((wrap) => {
+          if (exceptId && wrap.dataset.forSelect === exceptId) return;
+          const menu = wrap.querySelector('.rich-select-menu');
+          const trig = wrap.querySelector('.rich-select-trigger');
+          if (menu) menu.classList.remove('open');
+          if (trig) trig.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      function syncRichSelect(selectId) {
+        const sel = $(selectId);
+        if (!sel) return;
+        let wrap = sel.parentElement && sel.parentElement.classList.contains('rich-select-wrap') ? sel.parentElement : null;
+        if (!wrap) {
+          wrap = document.createElement('div');
+          wrap.className = 'rich-select-wrap';
+          wrap.dataset.forSelect = selectId;
+          if (sel.style.flex) wrap.style.flex = sel.style.flex;
+          if (sel.style.minWidth) wrap.style.minWidth = sel.style.minWidth;
+          sel.parentNode.insertBefore(wrap, sel);
+          wrap.appendChild(sel);
+          sel.classList.add('rich-select-native');
+          sel.tabIndex = -1;
+
+          const trig = document.createElement('button');
+          trig.type = 'button';
+          trig.className = 'rich-select-trigger';
+          trig.id = `rich-trigger-${selectId}`;
+          trig.setAttribute('aria-haspopup', 'listbox');
+          trig.setAttribute('aria-expanded', 'false');
+          wrap.appendChild(trig);
+
+          const menu = document.createElement('div');
+          menu.className = 'rich-select-menu';
+          menu.setAttribute('role', 'listbox');
+          wrap.appendChild(menu);
+
+          trig.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (sel.disabled) return;
+            const willOpen = !menu.classList.contains('open');
+            closeAllRichSelects(selectId);
+            menu.classList.toggle('open', willOpen);
+            trig.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          });
+        }
+
+        const trig = wrap.querySelector('.rich-select-trigger');
+        const menu = wrap.querySelector('.rich-select-menu');
+        const opts = Array.from(sel.options);
+        const curOpt = opts.find((o) => o.value === sel.value) || opts[0];
+        const curMeta = curOpt ? parseRichOptionMeta(selectId, curOpt) : { name: 'Seleccionar', meta: '', badge: '', unavail: false };
+
+        trig.disabled = Boolean(sel.disabled);
+        trig.innerHTML = `
+          <span class="rich-select-trigger-main">
+            <span class="rich-select-trigger-title">${escapeHtml(curMeta.name)}</span>
+            ${curMeta.meta ? `<span class="rich-select-trigger-sub">${escapeHtml(curMeta.meta)}</span>` : ''}
+          </span>
+          <span class="rich-select-trigger-right">
+            ${curMeta.badge ? `<span class="rich-select-price">${escapeHtml(curMeta.badge)}</span>` : ''}
+            <span class="rich-select-caret">▼</span>
+          </span>
+        `;
+
+        menu.innerHTML = opts.map((opt) => {
+          const info = parseRichOptionMeta(selectId, opt);
+          const isSel = opt.value === sel.value;
+          return `
+            <button type="button" class="rich-select-option${isSel ? ' selected' : ''}" data-val="${escapeHtml(opt.value)}" ${opt.disabled ? 'disabled' : ''}>
+              <span style="min-width:0;">
+                <span class="rich-select-opt-name">${escapeHtml(info.name)}</span>
+                ${info.meta ? `<span class="rich-select-opt-meta">${escapeHtml(info.meta)}</span>` : ''}
+              </span>
+              ${info.badge ? `<span class="rich-select-opt-badge${info.unavail ? ' unavail' : ''}">${escapeHtml(info.badge)}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        menu.querySelectorAll('.rich-select-option').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (btn.disabled) return;
+            const val = btn.getAttribute('data-val');
+            sel.value = val;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            closeAllRichSelects();
+            syncRichSelects();
+          });
+        });
+      }
+
+      function syncRichSelects() {
+        RICH_SELECT_IDS.forEach(syncRichSelect);
+        updateTapetaWhyBoxes();
+      }
+
+      document.addEventListener('click', () => closeAllRichSelects());
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllRichSelects(); });
+
       // ==================== INICIALIZACIÓN ====================
       function init() {
         populateCatalogSelectors();
@@ -5728,6 +6203,7 @@
         initViewerDrag();
         bindEvents();
         syncAllUIFromState();
+        syncRichSelects();
         renderViewer();
       }
 
