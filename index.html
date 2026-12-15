@@ -1199,11 +1199,11 @@
       <div class="mode-switch">
         <button type="button" id="btn-mode-stock" class="mode-card-btn active">
           <strong>⚡ Puertas en Stock Leroy Merlin</strong>
-          <span>Entrega 2-5 días / Recogida en tienda 2h · Medidas estándar (62,5 / 72,5 / 82,5 / 92,5 cm)</span>
+          <span>Plazo estimado: 15 días (dependiendo del volumen de la tienda) · Medidas estándar (62,5 / 72,5 / 82,5 / 92,5 cm)</span>
         </button>
         <button type="button" id="btn-mode-custom" class="mode-card-btn">
           <strong>🛠️ Puertas A Medida (Fabricación)</strong>
-          <span>Fabricación 15-25 días · Ancho, alto y tabique exactos, RAL personalizado, vidrios y extras</span>
+          <span>Plazo estimado: 15 días (dependiendo del volumen de la tienda) · Ancho, alto y tabique exactos, RAL, vidrios y extras</span>
         </button>
       </div>
 
@@ -1624,17 +1624,30 @@
             </label>
 
             <div class="field" style="margin-top:10px;">
-              <label for="select-srv-install">Instalación Oficial Leroy Merlin / Hogami</label>
+              <label for="select-srv-install">Instalación Oficial Leroy Merlin / Hogami (precio aproximado)</label>
               <select id="select-srv-install" class="select">
                 <option value="none">Sin instalación (0,00 €)</option>
-                <option value="abatible">Puerta interior abatible 1 hoja en block (125,00 € / ud.)</option>
-                <option value="doble">Puerta de paso doble 2 hojas (185,00 € / ud.)</option>
-                <option value="corredera_vista">Puerta corredera vista con guía (145,00 € / ud.)</option>
-                <option value="corredera_emp">Puerta corredera empotrada en casoneto (165,00 € / ud.)</option>
-                <option value="plegable">Puerta plegable (85,00 € / ud.)</option>
-                <option value="blindada">Puerta de entrada blindada sobre premarco (245,00 € / ud.)</option>
-                <option value="acorazada">Puerta acorazada / entrada fijada a obra albañilería (365,00 € / ud.)</option>
+                <option value="abatible">Puerta interior abatible 1 hoja en block (~125,00 € / ud. aprox.)</option>
+                <option value="doble">Puerta de paso doble 2 hojas (~185,00 € / ud. aprox.)</option>
+                <option value="corredera_vista">Puerta corredera vista con guía (~145,00 € / ud. aprox.)</option>
+                <option value="corredera_emp">Puerta corredera empotrada en casoneto (~165,00 € / ud. aprox.)</option>
+                <option value="plegable">Puerta plegable (~85,00 € / ud. aprox.)</option>
+                <option value="blindada">Puerta de entrada blindada sobre premarco (~245,00 € / ud. aprox.)</option>
+                <option value="acorazada">Puerta acorazada / entrada fijada a obra albañilería (~365,00 € / ud. aprox.)</option>
               </select>
+            </div>
+
+            <div id="installer-scope-box" class="status-box" style="margin:8px 0 12px; font-size:12px;">
+              <strong>🛠️ Trabajos incluidos en la instalación (precio aproximado):</strong>
+              <ul style="margin:6px 0 0 16px; padding:0; line-height:1.5;">
+                <li>Revisión del hueco, nivelación y comprobación de plomadas del premarco.</li>
+                <li>Desmontaje de la puerta y tapetas antiguas (retirada a punto limpio aparte).</li>
+                <li>Colocación, aplomado y fijación del cerco/galce o guía corredera.</li>
+                <li>Montaje y regulación de hoja, bisagras, picaporte/cerradura, manilla y condena WC.</li>
+                <li>Corte a inglete (45°), colocación de tapetas/jambas y sellado perimetral.</li>
+                <li>Comprobación de apertura/cierre, holguras finales y limpieza básica de la zona.</li>
+              </ul>
+              <div style="margin-top:5px; color:var(--ink-secondary);"><em>* Importe orientativo sujeto a confirmación tras visita de medición técnica.</em></div>
             </div>
 
             <label class="check-item">
@@ -1723,12 +1736,13 @@
         <div class="print-only" style="border-bottom:2px solid #1f6b3b; padding-bottom:10px; margin-bottom:16px;">
           <div style="display:flex; justify-content:space-between; align-items:flex-end;">
             <div>
-              <h1 style="font-size:20px; color:#1f6b3b;">Las Cositas de Viktor — Presupuesto de Puertas</h1>
-              <p style="margin:2px 0 0; font-size:12px; color:#4a5750;">Leroy Merlin Compact Palencia · Av. Brasilia, 5, Local 1</p>
+              <h1 style="font-size:22px; color:#1f6b3b; letter-spacing:0.02em;">PRESUPUESTO</h1>
+              <p style="margin:2px 0 0; font-size:12px; color:#4a5750;">Puertas en Stock y A Medida · Leroy Merlin Compact Palencia (Av. Brasilia, 5, Local 1)</p>
             </div>
             <div style="text-align:right; font-size:12px;">
               <div id="print-quote-code" class="mono">PRES-2026-0001</div>
               <div id="print-quote-date"></div>
+              <div style="color:#1f6b3b; font-weight:600;">Validez: 15 días</div>
             </div>
           </div>
           <div id="print-client-box" style="margin-top:10px; font-size:12px; background:#f6f4ef; padding:8px 10px; border-radius:6px;"></div>
@@ -1768,7 +1782,9 @@
           <!-- Rellenado dinámicamente -->
         </div>
 
-        <div id="quote-legal-note" class="status-box" style="margin-top:16px; font-size:12px;"></div>
+        <div id="quote-installer-box" class="status-box" style="margin-top:16px; font-size:12.5px; background:var(--bg-app); border-color:var(--border-light);"></div>
+
+        <div id="quote-legal-note" class="status-box" style="margin-top:12px; font-size:12px;"></div>
 
         <div class="no-print" style="display:flex; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap;">
           <button type="button" id="btn-step4-prev" class="btn">← Volver al Configurador</button>
@@ -2318,7 +2334,7 @@
           box.className = 'status-box';
           box.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong>✅ Encaja en Puerta en Stock (Entrega 2-5 días)</strong>
+              <strong>✅ Encaja en Puerta en Stock (Plazo est.: 15 días según volumen de tienda)</strong>
               <span class="door-tag">STOCK OK</span>
             </div>
             <div style="margin-top:6px; font-size:13px;">
@@ -2334,7 +2350,7 @@
           box.className = 'status-box warm';
           box.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong>🛠️ Requiere Puerta A Medida (Fabricación 15-25 días)</strong>
+              <strong>🛠️ Requiere Puerta A Medida (Plazo est.: 15 días según volumen de tienda)</strong>
               <span class="door-tag" style="background:rgba(201,111,45,0.18); color:#9c4f18;">A MEDIDA</span>
             </div>
             <div style="margin-top:6px; font-size:13px;">
@@ -2585,7 +2601,7 @@
             doubleLeaf: false,
             includesHandle: model.includesHandle,
             unitPrice: model.price,
-            leadtime: 'Entrega 2-5 días / Recogida 2h'
+            leadtime: '15 días (dependiendo del volumen de la tienda)'
           };
         } else {
           const c = state.custom;
@@ -2632,7 +2648,7 @@
             doubleLeaf: c.leafType === 'double',
             includesHandle: false,
             unitPrice: base,
-            leadtime: 'Fabricación 15-25 días laborables'
+            leadtime: '15 días (dependiendo del volumen de la tienda)'
           };
         }
       }
@@ -2751,13 +2767,13 @@
           acorazada: 365
         };
         const installLabels = {
-          abatible: 'Instalación puerta de interior abatible (1 hoja en block)',
-          doble: 'Instalación puerta de paso doble (2 hojas)',
-          corredera_vista: 'Instalación puerta corredera vista con guía',
-          corredera_emp: 'Instalación puerta corredera empotrada en casoneto existente',
-          plegable: 'Instalación puerta plegable',
-          blindada: 'Instalación puerta de entrada blindada (sobre premarco)',
-          acorazada: 'Instalación puerta acorazada / entrada fijada a obra (albañilería)'
+          abatible: 'Instalación puerta de interior abatible 1 hoja en block (aprox.)',
+          doble: 'Instalación puerta de paso doble 2 hojas (aprox.)',
+          corredera_vista: 'Instalación puerta corredera vista con guía (aprox.)',
+          corredera_emp: 'Instalación puerta corredera empotrada en casoneto (aprox.)',
+          plegable: 'Instalación puerta plegable (aprox.)',
+          blindada: 'Instalación puerta de entrada blindada sobre premarco (aprox.)',
+          acorazada: 'Instalación puerta acorazada / entrada fijada a obra (aprox.)'
         };
         if (hasInstall) {
           const p = installPrices[state.services.install] || 0;
@@ -2770,6 +2786,32 @@
             total: p * qty
           });
         }
+
+        // Estimación orientativa de instalador según tipo de puerta
+        let suggestedInstallKey = 'abatible';
+        if (door.doubleLeaf) suggestedInstallKey = 'doble';
+        else if (door.id === 'corredera-granero') suggestedInstallKey = 'corredera_vista';
+        else if (door.id === 'corredera-empotrada') suggestedInstallKey = 'corredera_emp';
+        else if (door.id === 'plegable-pvc') suggestedInstallKey = 'plegable';
+        else if (door.id === 'segurplus-blindada') suggestedInstallKey = 'blindada';
+        else if (door.id === 'fortress-acorazada') suggestedInstallKey = 'acorazada';
+
+        const activeInstallKey = hasInstall ? state.services.install : suggestedInstallKey;
+        const installerInfo = {
+          includedInTotal: hasInstall,
+          label: installLabels[activeInstallKey] || installLabels.abatible,
+          unitApprox: installPrices[activeInstallKey] || 125,
+          totalApprox: (installPrices[activeInstallKey] || 125) * qty,
+          qty,
+          tasks: [
+            'Revisión del hueco, nivelación y comprobación de plomadas del premarco.',
+            'Desmontaje de la puerta y tapetas antiguas (retirada a punto limpio aparte).',
+            'Colocación, aplomado y fijación del cerco/galce o guía corredera.',
+            'Montaje y regulación de hoja, bisagras, picaporte/cerradura, manilla y condena WC.',
+            'Corte a inglete (45°), colocación de tapetas/jambas y sellado perimetral.',
+            'Comprobación final de apertura/cierre, holguras y limpieza básica de la zona.'
+          ]
+        };
 
         if (state.services.trim) {
           lines.push({
@@ -2839,6 +2881,7 @@
         return {
           door,
           lines,
+          installerInfo,
           subtotalPVP,
           discountPct,
           discountAmt,
@@ -3838,12 +3881,13 @@
           `;
         }).join('');
 
-        $('quote-leadtime-label').textContent = `Plazo estimado: ${b.door.leadtime} · Ref. ${state.activeQuoteCode}`;
+        $('quote-leadtime-label').textContent = `Plazo estimado de entrega: ${b.door.leadtime} · Validez: 15 días · Ref. ${state.activeQuoteCode}`;
         $('print-quote-code').textContent = state.activeQuoteCode;
         $('print-quote-date').textContent = new Date().toLocaleDateString('es-ES');
-        $('print-client-box').innerHTML = state.activeClientName
+        $('print-client-box').innerHTML = (state.activeClientName
           ? `<strong>Cliente:</strong> ${escapeHtml(state.activeClientName)}`
-          : `<strong>Cliente:</strong> Presupuesto general en tienda (LM Palencia)`;
+          : `<strong>Cliente:</strong> Presupuesto general en tienda (LM Palencia)`)
+          + ` &nbsp;|&nbsp; <strong>Plazo estimado de entrega:</strong> ${escapeHtml(b.door.leadtime)}`;
 
         const ivaPctLabel = Math.round(b.ivaRate * 100);
         $('fiscal-summary-box').innerHTML = `
@@ -3854,31 +3898,63 @@
           <div class="fiscal-row total"><span>Total Final PVP</span><span class="mono">${fmtEur(b.finalPVP)}</span></div>
         `;
 
+        const inst = b.installerInfo;
+        const instBox = $('quote-installer-box');
+        if (instBox && inst) {
+          const statusBadge = inst.includedInTotal
+            ? `<span class="door-tag">Incluida en el total</span>`
+            : `<span class="door-tag" style="background:rgba(201,111,45,0.16); color:#9c4f18;">Estimación aparte (no sumada aún)</span>`;
+          instBox.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <strong>🛠️ Precio de instalador aproximado: ~${fmtEur(inst.totalApprox)} (${fmtEur(inst.unitApprox)} / ud. × ${inst.qty})</strong>
+              ${statusBadge}
+            </div>
+            <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:6px;">
+              Concepto orientativo: <strong>${escapeHtml(inst.label)}</strong>. Trabajos que realiza el instalador:
+            </div>
+            <ul style="margin:0 0 0 18px; padding:0; font-size:12px; line-height:1.55;">
+              ${inst.tasks.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
+            </ul>
+            <div style="margin-top:6px; font-size:11.5px; color:var(--ink-secondary);">
+              * Importe aproximado sujeto a confirmación definitiva tras medición técnica en domicilio (retirada a punto limpio, cepillados especiales o desplazamientos &gt; 25 km se presupuestan aparte si aplican).
+            </div>
+          `;
+        }
+
+        const conditionsHtml = `<div style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(23,32,27,0.12);"><strong>Condiciones y validez (15 días):</strong> Las condiciones, disponibilidad y precios pueden sufrir cambios tras la medición técnica o variaciones de tarifa. Este presupuesto se respeta durante <strong>15 días naturales</strong> desde su fecha de emisión (${new Date().toLocaleDateString('es-ES')}).</div>`;
+
         const noteEl = $('quote-legal-note');
         if (state.services.iva10 && !b.eligibleIva10) {
           noteEl.className = 'status-box warm';
-          noteEl.innerHTML = `<strong>Nota Fiscal IVA 10%:</strong> Se solicitó IVA reducido, pero no cumple los requisitos legales (materiales ${(b.materialsShare * 100).toFixed(1)}% &gt; 40% o sin instalación contratada). Se ha aplicado el tipo general del 21%.`;
+          noteEl.innerHTML = `<strong>Nota Fiscal IVA 10%:</strong> Se solicitó IVA reducido, pero no cumple los requisitos legales (materiales ${(b.materialsShare * 100).toFixed(1)}% &gt; 40% o sin instalación contratada). Se ha aplicado el tipo general del 21%.${conditionsHtml}`;
         } else if (b.eligibleIva10) {
           noteEl.className = 'status-box';
-          noteEl.innerHTML = `<strong>IVA Reducido 10% aplicado:</strong> Cumple la regla del 40% en materiales (${(b.materialsShare * 100).toFixed(1)}%) para reforma en vivienda particular de más de 2 años.`;
+          noteEl.innerHTML = `<strong>IVA Reducido 10% aplicado:</strong> Cumple la regla del 40% en materiales (${(b.materialsShare * 100).toFixed(1)}%) para reforma en vivienda particular de más de 2 años.${conditionsHtml}`;
         } else {
           noteEl.className = 'status-box';
-          noteEl.innerHTML = `Presupuesto orientativo válido para <strong>Leroy Merlin Compact Palencia</strong>. Precios PVP con IVA incluido (${ivaPctLabel}%).`;
+          noteEl.innerHTML = `<strong>Plazo estimado de entrega:</strong> ${escapeHtml(b.door.leadtime)}. Precios PVP con IVA incluido (${ivaPctLabel}%).${conditionsHtml}`;
         }
       }
 
       // ==================== EXPORTACIONES: COPIAR, CSV, PDF NATIVO ====================
       function buildPlainSummary(b) {
+        const inst = b.installerInfo;
         const lines = [
-          `LAS COSITAS DE VIKTOR — PUERTAS (${state.activeQuoteCode})`,
-          `Leroy Merlin Palencia | ${new Date().toLocaleDateString('es-ES')}`,
-          `Plazo: ${b.door.leadtime}`,
-          '----------------------------------------',
+          `PRESUPUESTO DE PUERTAS (${state.activeQuoteCode})`,
+          `Leroy Merlin Compact Palencia | Fecha: ${new Date().toLocaleDateString('es-ES')} | Validez: 15 días`,
+          `Plazo estimado de entrega: ${b.door.leadtime}`,
+          '--------------------------------------------------',
           ...b.lines.map((l) => `- ${l.qty}x ${l.title} [${l.sku}]: ${fmtEur(l.total)}`),
-          '----------------------------------------',
+          '--------------------------------------------------',
           `Base Imponible: ${fmtEur(b.baseImponible)}`,
           `IVA (${Math.round(b.ivaRate * 100)}%): ${fmtEur(b.cuotaIva)}`,
-          `TOTAL FINAL PVP: ${fmtEur(b.finalPVP)}`
+          `TOTAL FINAL PVP: ${fmtEur(b.finalPVP)}`,
+          '',
+          `INSTALACIÓN APROXIMADA (${inst.includedInTotal ? 'incluida en total' : 'estimación aparte'}): ~${fmtEur(inst.totalApprox)} (${inst.label})`,
+          'Trabajos incluidos:',
+          ...inst.tasks.map((t) => `  * ${t}`),
+          '',
+          'CONDICIONES: Las condiciones y precios pueden cambiar tras medición técnica. Se respeta el presupuesto durante 15 días naturales.'
         ];
         return lines.join('\n');
       }
@@ -3890,53 +3966,242 @@
           ...b.lines.map((l) => [l.title, l.sku, l.qty, l.unitPrice.toFixed(2).replace('.', ','), l.total.toFixed(2).replace('.', ',')]),
           ['', '', '', 'Base Imponible', b.baseImponible.toFixed(2).replace('.', ',')],
           ['', '', '', `IVA ${Math.round(b.ivaRate * 100)}%`, b.cuotaIva.toFixed(2).replace('.', ',')],
-          ['', '', '', 'TOTAL PVP', b.finalPVP.toFixed(2).replace('.', ',')]
+          ['', '', '', 'TOTAL PVP', b.finalPVP.toFixed(2).replace('.', ',')],
+          ['Plazo estimado de entrega', b.door.leadtime, '', 'Validez presupuesto', '15 días naturales (condiciones sujetas a cambios)']
         ];
         const csv = '\uFEFF' + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `${state.activeQuoteCode}_puertas.csv`;
+        a.download = `${state.activeQuoteCode}_presupuesto.csv`;
         a.click();
         showToast('CSV exportado correctamente');
       }
 
       function downloadNativePDF() {
         const b = calculateBudget();
-        const safeAscii = (s) => String(s)
-          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-          .replace(/€/g, 'EUR')
-          .replace(/[^\x20-\x7E]/g, ' ')
-          .replace(/[()\\]/g, '\\$&');
+        const todayStr = new Date().toLocaleDateString('es-ES');
 
-        const textLines = [
-          `LAS COSITAS DE VIKTOR - PRESUPUESTO (${state.activeQuoteCode})`,
-          `Leroy Merlin Compact Palencia | Fecha: ${new Date().toLocaleDateString('es-ES')}`,
-          `Plazo estimado: ${b.door.leadtime}`,
-          '--------------------------------------------------------------------------',
-          ...b.lines.map((l) => `${l.qty}x ${l.title.slice(0, 52)} [${l.sku}] -> ${l.total.toFixed(2)} EUR`),
-          '--------------------------------------------------------------------------',
-          b.discountPct > 0 ? `Campana ${state.offer.name} (-${b.discountPct}%): -${b.discountAmt.toFixed(2)} EUR` : '',
-          `Base Imponible: ${b.baseImponible.toFixed(2)} EUR`,
-          `IVA (${Math.round(b.ivaRate * 100)}%): ${b.cuotaIva.toFixed(2)} EUR`,
-          `TOTAL FINAL PVP: ${b.finalPVP.toFixed(2)} EUR`
-        ].filter(Boolean);
+        // Codificación WinAnsi (Latin-1 + Euro 0x80) para PDF Type1 Helvetica
+        const pdfStr = (input) => {
+          const s = String(input || '')
+            .replace(/[\u2013\u2014]/g, '-')
+            .replace(/[\u2018\u2019]/g, "'")
+            .replace(/[\u201C\u201D]/g, '"')
+            .replace(/\u2022/g, '-')
+            .replace(/\u2248/g, '~');
+          let out = '';
+          for (let i = 0; i < s.length; i++) {
+            const code = s.charCodeAt(i);
+            if (code === 0x20AC) {
+              out += '\\200'; // € en WinAnsiEncoding
+            } else if (code === 0x28 || code === 0x29 || code === 0x5C) {
+              out += '\\' + s[i];
+            } else if (code >= 32 && code <= 126) {
+              out += s[i];
+            } else if (code >= 160 && code <= 255) {
+              out += '\\' + code.toString(8).padStart(3, '0');
+            } else {
+              out += ' ';
+            }
+          }
+          return out;
+        };
 
-        let stream = 'BT\n/F1 11 Tf\n50 780 Td\n16 TL\n';
-        textLines.forEach((ln, idx) => {
-          if (idx === 0) stream += '/F1 14 Tf\n';
-          if (idx === 1) stream += '/F1 10 Tf\n';
-          stream += `(${safeAscii(ln)}) Tj T*\n`;
+        const wrapText = (text, maxChars) => {
+          const words = String(text || '').split(/\s+/);
+          const lines = [];
+          let cur = '';
+          for (const w of words) {
+            if (!cur) {
+              cur = w;
+            } else if ((cur.length + 1 + w.length) <= maxChars) {
+              cur += ' ' + w;
+            } else {
+              lines.push(cur);
+              cur = w;
+            }
+          }
+          if (cur) lines.push(cur);
+          return lines.length ? lines : [''];
+        };
+
+        const pages = [];
+        let ops = [];
+        let y = 800;
+
+        const addRect = (x, ry, w, h, fillRgb, strokeRgb) => {
+          if (fillRgb) ops.push(`${fillRgb} rg ${x.toFixed(1)} ${ry.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+          if (strokeRgb) ops.push(`${strokeRgb} RG 0.6 w ${x.toFixed(1)} ${ry.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re S`);
+        };
+        const addLine = (x1, y1, x2, y2, rgb = '0.84 0.83 0.80', lw = 0.6) => {
+          ops.push(`${rgb} RG ${lw} w ${x1.toFixed(1)} ${y1.toFixed(1)} m ${x2.toFixed(1)} ${y2.toFixed(1)} l S`);
+        };
+        const addText = (text, x, ty, size = 9.5, bold = false, rgb = '0.09 0.12 0.11') => {
+          ops.push(`BT ${bold ? '/F2' : '/F1'} ${size} Tf ${rgb} rg 1 0 0 1 ${x.toFixed(1)} ${ty.toFixed(1)} Tm (${pdfStr(text)}) Tj ET`);
+        };
+        const addRightText = (text, rightX, ty, size = 9.5, bold = false, rgb = '0.09 0.12 0.11') => {
+          const approxW = String(text).length * size * (bold ? 0.56 : 0.52);
+          addText(text, rightX - approxW, ty, size, bold, rgb);
+        };
+
+        const startNewPage = (isFirst) => {
+          if (ops.length) pages.push(ops.join('\n'));
+          ops = [];
+          if (isFirst) {
+            // Cabecera limpia SOLO "PRESUPUESTO"
+            addRect(0, 760, 595, 82, '0.122 0.420 0.231', null);
+            addText('PRESUPUESTO', 42, 800, 22, true, '1 1 1');
+            addText('Puertas en Stock y A Medida · Leroy Merlin Compact Palencia', 42, 779, 9.5, false, '0.90 0.96 0.92');
+
+            addRightText(`Ref.: ${state.activeQuoteCode}`, 553, 810, 10, true, '1 1 1');
+            addRightText(`Fecha: ${todayStr}`, 553, 795, 9, false, '0.92 0.97 0.94');
+            addRightText('Validez: 15 días naturales', 553, 780, 9, true, '0.95 1 0.85');
+            y = 740;
+          } else {
+            addRect(0, 806, 595, 36, '0.122 0.420 0.231', null);
+            addText('PRESUPUESTO (continuación)', 42, 820, 11, true, '1 1 1');
+            addRightText(`Ref.: ${state.activeQuoteCode} · ${todayStr}`, 553, 820, 9, false, '0.92 0.97 0.94');
+            y = 786;
+          }
+        };
+
+        const ensureSpace = (needed) => {
+          if (y - needed < 64) {
+            startNewPage(false);
+          }
+        };
+
+        startNewPage(true);
+
+        // Bloque de datos del cliente y plazo
+        addRect(42, y - 62, 511, 62, '0.969 0.961 0.941', '0.86 0.85 0.82');
+        const clientLabel = state.activeClientName
+          ? state.activeClientName
+          : 'Cliente en tienda (Leroy Merlin Compact Palencia)';
+        addText('Cliente:', 54, y - 18, 9, true, '0.29 0.34 0.31');
+        addText(clientLabel, 112, y - 18, 9.5, false, '0.09 0.12 0.11');
+        addText('Puerta:', 54, y - 34, 9, true, '0.29 0.34 0.31');
+        addText(`${b.door.name} (${fmtNum(b.door.width)} × ${fmtNum(b.door.height)} cm · Tabique ${b.door.wallLabel})`, 112, y - 34, 9.5, false, '0.09 0.12 0.11');
+        addText('Plazo entrega:', 54, y - 50, 9, true, '0.122 0.420 0.231');
+        addText(b.door.leadtime, 128, y - 50, 9.5, true, '0.09 0.12 0.11');
+        y -= 82;
+
+        // Cabecera de tabla
+        const drawTableHeader = () => {
+          addRect(42, y - 22, 511, 22, '0.922 0.961 0.933', '0.77 0.89 0.81');
+          addText('CONCEPTO / DESCRIPCIÓN', 50, y - 14.5, 8.5, true, '0.122 0.420 0.231');
+          addText('REF. SKU', 325, y - 14.5, 8.5, true, '0.122 0.420 0.231');
+          addRightText('UD.', 428, y - 14.5, 8.5, true, '0.122 0.420 0.231');
+          addRightText('P. UD.', 488, y - 14.5, 8.5, true, '0.122 0.420 0.231');
+          addRightText('IMPORTE', 546, y - 14.5, 8.5, true, '0.122 0.420 0.231');
+          y -= 28;
+        };
+        drawTableHeader();
+
+        // Filas de la tabla con ajuste de línea limpio
+        b.lines.forEach((l) => {
+          const wrapped = wrapText(l.title, 48);
+          const rowH = Math.max(20, wrapped.length * 13 + 8);
+          if (y - rowH < 70) {
+            startNewPage(false);
+            drawTableHeader();
+          }
+          wrapped.forEach((wl, wi) => {
+            addText(wl, 50, y - 11 - wi * 12.5, 8.8, wi === 0 && l.type === 'material', '0.10 0.13 0.12');
+          });
+          addText(String(l.sku || '-'), 325, y - 11, 8.2, false, '0.35 0.40 0.37');
+          addRightText(String(l.qty), 428, y - 11, 8.8, false, '0.10 0.13 0.12');
+          addRightText(fmtEur(l.unitPrice), 488, y - 11, 8.8, false, '0.10 0.13 0.12');
+          addRightText(fmtEur(l.total), 546, y - 11, 8.8, true, '0.09 0.12 0.11');
+          y -= rowH;
+          addLine(42, y + 3, 553, y + 3, '0.90 0.89 0.87', 0.5);
         });
-        stream += 'ET';
 
-        const objs = [
-          '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
-          '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
-          '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n',
-          `4 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj\n`,
-          '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n'
+        y -= 10;
+
+        // Bloque de Totales alineado a la derecha
+        const ivaPct = Math.round(b.ivaRate * 100);
+        const totRows = [
+          ['Subtotal PVP:', fmtEur(b.subtotalPVP), false],
+          ...(b.discountPct > 0 ? [[`Campaña ${state.offer.name} (-${fmtNum(b.discountPct, 2)}%):`, `-${fmtEur(b.discountAmt)}`, false]] : []),
+          ['Base Imponible (Neto):', fmtEur(b.baseImponible), false],
+          [`IVA (${ivaPct}%):`, fmtEur(b.cuotaIva), false]
         ];
+        const totBoxH = totRows.length * 16 + 34;
+        ensureSpace(totBoxH + 14);
+
+        addRect(330, y - totBoxH, 223, totBoxH, '0.985 0.985 0.98', '0.84 0.83 0.80');
+        let ty = y - 15;
+        totRows.forEach(([lbl, val]) => {
+          addText(lbl, 342, ty, 8.8, false, '0.29 0.34 0.31');
+          addRightText(val, 543, ty, 8.8, false, '0.09 0.12 0.11');
+          ty -= 16;
+        });
+        addRect(330, y - totBoxH, 223, 24, '0.122 0.420 0.231', null);
+        addText('TOTAL FINAL PVP', 342, y - totBoxH + 8, 10, true, '1 1 1');
+        addRightText(fmtEur(b.finalPVP), 543, y - totBoxH + 8, 11, true, '1 1 1');
+        y -= (totBoxH + 18);
+
+        // Bloque: Precio de instalador aproximado y trabajos incluidos
+        const inst = b.installerInfo;
+        const instTaskLines = inst.tasks.flatMap((t) => wrapText('• ' + t, 86));
+        const instBoxH = 48 + instTaskLines.length * 12.5 + 18;
+        ensureSpace(instBoxH + 12);
+
+        addRect(42, y - instBoxH, 511, instBoxH, '0.965 0.978 0.969', '0.77 0.89 0.81');
+        const instStatus = inst.includedInTotal ? 'Incluida en el total' : 'Estimación aparte (no sumada aún)';
+        addText(`INSTALADOR (PRECIO APROXIMADO): ~${fmtEur(inst.totalApprox)} (${fmtEur(inst.unitApprox)}/ud.) · ${instStatus}`, 54, y - 16, 9, true, '0.122 0.420 0.231');
+        addText(`Concepto: ${inst.label}. Trabajos incluidos en la instalación:`, 54, y - 31, 8.4, false, '0.25 0.30 0.27');
+        let iy = y - 46;
+        instTaskLines.forEach((tl) => {
+          addText(tl, 58, iy, 8.2, false, '0.12 0.15 0.14');
+          iy -= 12.5;
+        });
+        addText('* Precio orientativo sujeto a confirmación definitiva tras visita de medición técnica.', 54, y - instBoxH + 7, 7.8, false, '0.40 0.45 0.42');
+        y -= (instBoxH + 16);
+
+        // Condiciones generales y validez de 15 días
+        const condLines = [
+          `• Plazo estimado de entrega: ${b.door.leadtime}.`,
+          `• Validez del presupuesto: Se respeta durante 15 días naturales desde la fecha de emisión (${todayStr}).`,
+          '• Condiciones: Los precios, disponibilidad y condiciones pueden sufrir cambios tras la medición técnica en domicilio o por variación de tarifas en tienda.',
+          ...(state.services.iva10 && !b.eligibleIva10
+            ? [`• Nota IVA: Se ha aplicado IVA general del 21% al superar los materiales el 40% (${(b.materialsShare * 100).toFixed(1)}%) o no incluir instalación.`]
+            : [])
+        ].flatMap((c) => wrapText(c, 92));
+
+        const condH = 22 + condLines.length * 12;
+        ensureSpace(condH + 10);
+        addLine(42, y, 553, y, '0.122 0.420 0.231', 1);
+        addText('CONDICIONES Y VALIDEZ DEL PRESUPUESTO', 42, y - 14, 8.5, true, '0.122 0.420 0.231');
+        let cy = y - 27;
+        condLines.forEach((cl) => {
+          addText(cl, 42, cy, 8, false, '0.28 0.33 0.30');
+          cy -= 11.8;
+        });
+
+        // Guardar última página
+        if (ops.length) pages.push(ops.join('\n'));
+
+        // Ensamblar objetos PDF 1.4 multipágina con WinAnsiEncoding
+        const objs = [];
+        const pageObjNums = [];
+        // 1: Catalog, 2: Pages, 3: F1 Helvetica, 4: F2 Helvetica-Bold
+        objs.push('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n');
+        objs.push(''); // placeholder para Pages (obj 2)
+        objs.push('3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj\n');
+        objs.push('4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj\n');
+
+        let nextObj = 5;
+        pages.forEach((contentStream) => {
+          const pageNum = nextObj++;
+          const contentNum = nextObj++;
+          pageObjNums.push(pageNum);
+          objs.push(`${pageNum} 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents ${contentNum} 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >> endobj\n`);
+          objs.push(`${contentNum} 0 obj << /Length ${contentStream.length} >> stream\n${contentStream}\nendstream endobj\n`);
+        });
+        objs[1] = `2 0 obj << /Type /Pages /Kids [${pageObjNums.map((n) => `${n} 0 R`).join(' ')}] /Count ${pageObjNums.length} >> endobj\n`;
 
         let pdf = '%PDF-1.4\n';
         const offsets = [0];
@@ -3954,9 +4219,9 @@
         const blob = new Blob([pdf], { type: 'application/pdf' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `${state.activeQuoteCode}.pdf`;
+        a.download = `Presupuesto_${state.activeQuoteCode}.pdf`;
         a.click();
-        showToast('PDF descargado');
+        showToast('PDF del presupuesto descargado');
       }
 
       // ==================== PERSISTENCIA LOCALSTORAGE ====================
